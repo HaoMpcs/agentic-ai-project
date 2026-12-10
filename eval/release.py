@@ -105,7 +105,7 @@ def make_report(folder, manifest, k, *, allow_free=False, sweeps=None, judge=Non
         raise ValueError("At least one requested sweep is missing or unfinished.")
     if any(type(row.get("check", {}).get("passed")) is not bool for row in arm):
         raise ValueError("Each run requires an independent environment check.")
-    needed = {row["run_id"] for row in arm if entries[row["task"]].get("judge_required")}
+    needed = {row["run_id"] for row in arm if row["check"]["passed"] and entries[row["task"]].get("judge_required")}
     validation, scored = judge if judge else (None, {})
     if judge and set(scored) != needed:
         raise ValueError("Judge scores must cover exactly the runs that require a verdict.")

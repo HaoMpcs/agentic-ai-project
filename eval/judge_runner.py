@@ -9,7 +9,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
-from eval.judge_validation import judge_version
+from eval.judge_validation import judge_version, validate_splits
 from harness import ROOT
 from harness.backends import REAL_BACKENDS, make_backend
 from harness.client import ModelClient
@@ -70,6 +70,8 @@ def main():
     parser.add_argument('--inputs', type=Path, required=True, help='JSON array of saved outputs and supporting evidence')
     parser.add_argument('--output', type=Path, required=True, help='new JSONL file under the results directory')
     parser.add_argument('--backend', required=True, help='explicit provider or fake backend; no implicit calls')
+    parser.add_argument('--example-packet', type=Path, help='unseen-to-test examples from the human example split')
+    parser.add_argument('--human-labels', type=Path, help='independent human annotations for the example packet')
     args = parser.parse_args()
     settings = load_settings(args.config)
     if not settings.model:
@@ -93,6 +95,21 @@ def main():
         parser.error('inputs must be a nonempty JSON array')
     validate_items(items)
     rubric = (ROOT / 'eval/judge/rubric.md').read_text()
+    if bool(args.example_packet) != bool(args.human_labels):
+        parser.error('example packets and human labels must be supplied together')
+    if args.example_packet:
+        human = json.loads(args.human_labels.read_text())
+        validate_splits(human)
+        selected = {row['id']: row for row in human if row['split'] == 'example'}
+        examples = json.loads(args.example_packet.read_text())
+        validate_items(examples)
+        if not selected or set(selected) != {item['id'] for item in examples}:
+            parser.error('example packet must cover the human example split exactly')
+        if {item['run_id'] for item in examples} & {item['run_id'] for item in items}:
+            parser.error('example source runs must not occur in the scored set')
+        annotated = [{**item, 'human_pass': selected[item['id']]['human_pass'],
+                      'human_reason': selected[item['id']]['reason']} for item in examples]
+        rubric += '\n\nIndependently hand-labelled examples:\n' + json.dumps(annotated, sort_keys=True)
     version = judge_version(model=settings.model, settings=asdict(settings), prompt=INSTRUCTION, rubric=rubric)
     output.parent.mkdir(parents=True, exist_ok=True)
     client = ModelClient(make_backend(args.backend, settings), prices, session_ceiling=settings.session_token_ceiling)
