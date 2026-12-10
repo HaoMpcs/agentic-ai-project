@@ -99,3 +99,51 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Difference:** pending
 - **Verdict:** pending
 - **Links:** results/pass5-identity-off/ and results/pass5-identity-on/.
+
+## Pass 6 · Re-run the batch-plan verdict at the sized count
+
+- **Pass:** 6. Re-measure Pass 1.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** The batch planner failed all three original cases, but the release runtime now has proactive grounded completion.
+- **Evidence:** Pass 1, `baseline-batch_questions-s02-73602d` trace lines 8 and 47. The original planned arm passed 0/3.
+- **Why this fix:** Lecture 2 asks what additional observable state justifies a plan. Its validator and executor add failure paths when the fixed-first plan cannot resolve the inputs.
+- **Prediction:** Plan off will pass at least 12/16 batch runs. Plan on will pass at most 8/16 and will produce more planner errors.
+- **Arms:** `rerun6-plan-off` and `rerun6-plan-on`; change only `plan.batch`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun6-plan-off/ and results/rerun6-plan-on/.
+
+## Pass 7 · Re-run tool loading at the sized count
+
+- **Pass:** 7. Re-measure Pass 2.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** Deferred loading increased the tool-definition bill in M2. Later registry and completion changes may change the number of catalogue lookups.
+- **Evidence:** Pass 2, `m2-pass2-tools-all-batch_questions-s01-ba3497`. Deferred loading used 44.9% more input across the original 9-run arm.
+- **Why this fix:** Lecture 3 tests if the surface sent per call offsets the extra routing calls. Measure both token bill and retained checks.
+- **Prediction:** Both arms pass at least 42/48. Deferred loading uses at least 10% more input tokens than full loading.
+- **Arms:** `rerun7-tools-all` and `rerun7-tools-deferred`; change only `tools.loading`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun7-tools-all/ and results/rerun7-tools-deferred/.
+
+## Pass 8 · Re-run restricted batch code calls at the sized count
+
+- **Pass:** 8. Re-measure Pass 3.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** Restricted code called fewer model turns but failed every original batch fixture. Earlier pilot quality has high uncertainty.
+- **Evidence:** Pass 3, `m2-pass3-code-on-batch_questions-s01-eea955` trace lines 52 and 101. The original code path passed 0/3.
+- **Why this fix:** Lecture 3 favors code calls only when deterministic intermediate work saves enough context with effects retained. Use the same business check to verify the continued effects.
+- **Prediction:** Code off passes at least 12/16 batch runs. Code on passes at most 12/16 and uses less input on batch.
+- **Arms:** `rerun8-code-off` and `rerun8-code-on`; change only `code_calls.batch`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun8-code-off/ and results/rerun8-code-on/.
