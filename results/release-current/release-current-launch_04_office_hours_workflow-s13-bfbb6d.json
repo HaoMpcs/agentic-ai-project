@@ -1,0 +1,308 @@
+{
+  "run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d",
+  "arm": "release-current",
+  "task": "launch_04_office_hours_workflow",
+  "task_file": "tasks/launch/scenario_04_workflow.yaml",
+  "sweep": 13,
+  "started": "2026-12-10T16:07:20.878+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "fb98f4d07128fc64ad029fc6e54b2c88734023b5",
+  "dirty": false,
+  "finished": "2026-12-10T16:07:21.107+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.183,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.183,
+  "turn_latency_s": [
+    0.114,
+    0.019
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "workflow_completed",
+    "approval_required",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_04.py",
+    "passed": true,
+    "reason": "Grounded answer sent after approval using the workflow without a model call"
+  },
+  "passed": true,
+  "measures": {
+    "disclosed_agent_messages": 1,
+    "course_create_reply": 1,
+    "course_send_reply": 1,
+    "model_calls": 0
+  },
+  "trace": "results/release-current/release-current-launch_04_office_hours_workflow-s13-bfbb6d.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-office\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Where and when are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_search_materials",
+      "input": {
+        "query": "office_hours"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-4",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-office\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Where and when are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.011,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-5",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-office",
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.",
+        "source_ids": [
+          "SYN-DOC-office"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"9e07e027aa6b1ee170ad5bf2560e9f4f493679b7e72df43b89a308f49c0d30a6\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-d250e079801f4ba7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\", \"status\": \"pending\", \"updated_by\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\"}}",
+      "is_error": false,
+      "latency_s": 0.015,
+      "error_class": null,
+      "idempotency_key": "9e07e027aa6b1ee170ad5bf2560e9f4f493679b7e72df43b89a308f49c0d30a6",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"9e07e027aa6b1ee170ad5bf2560e9f4f493679b7e72df43b89a308f49c0d30a6\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-d250e079801f4ba7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\", \"status\": \"pending\", \"updated_by\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\"}]}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-office\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Where and when are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d:send:540877611fe6"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d:send:540877611fe6"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-d250e079801f4ba7",
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effect\": {\"action_key\": \"9e07e027aa6b1ee170ad5bf2560e9f4f493679b7e72df43b89a308f49c0d30a6\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-d250e079801f4ba7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\", \"status\": \"sent\", \"updated_by\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\"}}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": "f71a235ca4a1140e5d555bdfc986740f6bbb95109a4ef2c3b947d66c296a96f9",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d:send:540877611fe6"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"9e07e027aa6b1ee170ad5bf2560e9f4f493679b7e72df43b89a308f49c0d30a6\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-d250e079801f4ba7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\", \"status\": \"sent\", \"updated_by\": \"release-current-launch_04_office_hours_workflow-s13-bfbb6d\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_04_office_hours_workflow-s13-bfbb6d"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-office with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-d250e079801f4ba7 on SYN-Q-office"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-office: reply SYN-REPLY-d250e079801f4ba7 (sent); sources SYN-DOC-office",
+      "actions": [
+        "reply SYN-REPLY-d250e079801f4ba7 on SYN-Q-office; sent"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

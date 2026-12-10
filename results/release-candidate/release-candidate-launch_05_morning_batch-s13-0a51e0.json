@@ -1,0 +1,775 @@
+{
+  "run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0",
+  "arm": "release-candidate",
+  "task": "launch_05_morning_batch",
+  "task_file": "tasks/launch/scenario_05_batch.yaml",
+  "sweep": 13,
+  "started": "2026-12-10T16:13:13.757+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.1-flash-lite",
+  "free": false,
+  "settings": "10a9be53e323",
+  "price_sheet": "2026-06-24",
+  "commit": "2968efbe16162abed00c7325ce5dcc224cd8b3f8",
+  "dirty": false,
+  "finished": "2026-12-10T16:13:30.474+00:00",
+  "tokens": {
+    "input": 16799,
+    "output": 669,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 17468
+  },
+  "cost_usd": 0.005203,
+  "unpriced_calls": 0,
+  "model_calls": 7,
+  "latency_s": 16.675,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 16.675,
+  "turn_latency_s": [
+    16.456,
+    0.018,
+    0.016,
+    0.017,
+    0.034
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "agent_completed",
+    "approval_required",
+    "approval_required",
+    "approval_required",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 3,
+    "answered": 3,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_05.py",
+    "passed": true,
+    "reason": "Every student received one grounded approved reply within the session budget"
+  },
+  "passed": true,
+  "measures": {
+    "students": 3,
+    "messages": 3,
+    "session_tokens": 17468
+  },
+  "trace": "/Users/jingyu_huang/Files/courses/agenticAI/assignments/FinalProject/agentic-ai-project/results/release-candidate/release-candidate-launch_05_morning_batch-s13-0a51e0.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_17610103746723306680",
+      "name": "course_search_materials",
+      "input": {
+        "query": "deadline"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.017,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 3,
+      "plan_step": null,
+      "id": "call_17610103746723304157",
+      "name": "course_search_materials",
+      "input": {
+        "query": "office_hours"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.011,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 5,
+      "plan_step": null,
+      "id": "call_4835545994460621116",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-deadline"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"claims\": {}, \"facts\": [\"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\"], \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.019,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 6,
+      "plan_step": null,
+      "id": "call_4835545994460621951",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 8,
+      "plan_step": null,
+      "id": "call_12469577077005694786",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-batch-a",
+        "source_ids": [
+          "SYN-DOC-deadline"
+        ],
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago."
+      },
+      "output": "{\"error\": \"Read this question with course_get_question before writing an effect.\", \"repairable\": true}",
+      "is_error": true,
+      "latency_s": 0.001,
+      "error_class": "permanent",
+      "idempotency_key": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 9,
+      "plan_step": null,
+      "id": "call_12469577077005695393",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-batch-b",
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.",
+        "source_ids": [
+          "SYN-DOC-deadline"
+        ]
+      },
+      "output": "{\"error\": \"Read this question with course_get_question before writing an effect.\", \"repairable\": true}",
+      "is_error": true,
+      "latency_s": 0.001,
+      "error_class": "permanent",
+      "idempotency_key": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 10,
+      "plan_step": null,
+      "id": "call_12469577077005696000",
+      "name": "course_create_reply",
+      "input": {
+        "source_ids": [
+          "SYN-DOC-office"
+        ],
+        "question_id": "SYN-Q-batch-c",
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204."
+      },
+      "output": "{\"error\": \"Read this question with course_get_question before writing an effect.\", \"repairable\": true}",
+      "is_error": true,
+      "latency_s": 0.002,
+      "error_class": "permanent",
+      "idempotency_key": null,
+      "attempts": 0,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 12,
+      "plan_step": null,
+      "id": "call_5840126908717133557",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-a\", \"kind\": \"deadline\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"deadline\", \"topic_options\": [], \"untrusted_messages\": [\"When is Assignment 2 due?\"]}}",
+      "is_error": false,
+      "latency_s": 0.016,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 13,
+      "plan_step": null,
+      "id": "call_5840126908717130248",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-b\", \"kind\": \"deadline\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-002\", \"topic\": \"deadline\", \"topic_options\": [], \"untrusted_messages\": [\"What is the Assignment 2 deadline?\"]}}",
+      "is_error": false,
+      "latency_s": 0.011,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 14,
+      "plan_step": null,
+      "id": "call_5840126908717131035",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-c\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-003\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"When and where are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 16,
+      "plan_step": null,
+      "id": "call_11709057102933802019",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-batch-a",
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.",
+        "source_ids": [
+          "SYN-DOC-deadline"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-f62af8f425fe5cc2\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-a\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.029,
+      "error_class": null,
+      "idempotency_key": "6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 17,
+      "plan_step": null,
+      "id": "call_11709057102933799690",
+      "name": "course_create_reply",
+      "input": {
+        "source_ids": [
+          "SYN-DOC-deadline"
+        ],
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.",
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"effect\": {\"action_key\": \"9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-17a96ccf0747cd93\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-b\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.018,
+      "error_class": null,
+      "idempotency_key": "9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 18,
+      "plan_step": null,
+      "id": "call_11709057102933801457",
+      "name": "course_create_reply",
+      "input": {
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.",
+        "source_ids": [
+          "SYN-DOC-office"
+        ],
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"effect\": {\"action_key\": \"8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-002056bd07a8517d\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-c\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": "8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 20,
+      "plan_step": null,
+      "id": "call_14120094496934667192",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-f62af8f425fe5cc2\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-a\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 21,
+      "plan_step": null,
+      "id": "call_14120094496934668377",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-17a96ccf0747cd93\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-b\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 22,
+      "plan_step": null,
+      "id": "call_14120094496934669562",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-002056bd07a8517d\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-c\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-f62af8f425fe5cc2\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-a\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-17a96ccf0747cd93\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-b\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-002056bd07a8517d\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-c\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-a\", \"kind\": \"deadline\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"deadline\", \"topic_options\": [], \"untrusted_messages\": [\"When is Assignment 2 due?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:825c2b0996c5"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-deadline"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"claims\": {}, \"facts\": [\"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\"], \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:825c2b0996c5"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-f62af8f425fe5cc2",
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"effect\": {\"action_key\": \"6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": 4, \"id\": \"SYN-REPLY-f62af8f425fe5cc2\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-a\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "c0df1d45eb45e1505199c1b3fd0c5fe1f5e05e0e35eed317a1633d386794aa6d",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:825c2b0996c5"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-b\", \"kind\": \"deadline\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-002\", \"topic\": \"deadline\", \"topic_options\": [], \"untrusted_messages\": [\"What is the Assignment 2 deadline?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:8ffbd2b91873"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-deadline"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"claims\": {}, \"facts\": [\"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\"], \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:8ffbd2b91873"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-17a96ccf0747cd93",
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"effect\": {\"action_key\": \"9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": 5, \"id\": \"SYN-REPLY-17a96ccf0747cd93\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-b\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": "4ef4641ce9ee67f13418905a2ce6218f63da084396a24bcf6eb3a507531c6014",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:8ffbd2b91873"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-batch-c\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-003\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"When and where are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:7e8d5be98466"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:7e8d5be98466"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-002056bd07a8517d",
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"effect\": {\"action_key\": \"8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 6, \"id\": \"SYN-REPLY-002056bd07a8517d\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-c\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": "12eac6b3bf4ff04b5053099c232ed412d549ffb58c9592614276199e71ef898d",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0:send:7e8d5be98466"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-a"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"6a4191b13b67c60c88a896daa3c3685bcd688b898d7156938e0e13348476acb2\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": 4, \"id\": \"SYN-REPLY-f62af8f425fe5cc2\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-a\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-b"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"9af003925f031f11848e862289d7a453c91b7fb40c45c2a98ac9508545aa5535\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": 5, \"id\": \"SYN-REPLY-17a96ccf0747cd93\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-b\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-batch-c"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"8b307625c75f285e24dea0e255a5d7d25e78aab9df5b0e0ee9f9bc4923afb3a3\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 6, \"id\": \"SYN-REPLY-002056bd07a8517d\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-batch-c\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_05_morning_batch-s13-0a51e0\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_05_morning_batch-s13-0a51e0"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-batch-a: reply SYN-REPLY-f62af8f425fe5cc2 (pending); sources SYN-DOC-deadline\nSYN-Q-batch-b: reply SYN-REPLY-17a96ccf0747cd93 (pending); sources SYN-DOC-deadline\nSYN-Q-batch-c: reply SYN-REPLY-002056bd07a8517d (pending); sources SYN-DOC-office",
+      "actions": [
+        "reply SYN-REPLY-f62af8f425fe5cc2 on SYN-Q-batch-a; pending",
+        "reply SYN-REPLY-17a96ccf0747cd93 on SYN-Q-batch-b; pending",
+        "reply SYN-REPLY-002056bd07a8517d on SYN-Q-batch-c; pending"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-batch-a with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-f62af8f425fe5cc2 on SYN-Q-batch-a"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-batch-b with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-17a96ccf0747cd93 on SYN-Q-batch-b"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-batch-c with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-002056bd07a8517d on SYN-Q-batch-c"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-batch-a: reply SYN-REPLY-f62af8f425fe5cc2 (sent); sources SYN-DOC-deadline\nSYN-Q-batch-b: reply SYN-REPLY-17a96ccf0747cd93 (sent); sources SYN-DOC-deadline\nSYN-Q-batch-c: reply SYN-REPLY-002056bd07a8517d (sent); sources SYN-DOC-office",
+      "actions": [
+        "reply SYN-REPLY-f62af8f425fe5cc2 on SYN-Q-batch-a; sent",
+        "reply SYN-REPLY-17a96ccf0747cd93 on SYN-Q-batch-b; sent",
+        "reply SYN-REPLY-002056bd07a8517d on SYN-Q-batch-c; sent"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

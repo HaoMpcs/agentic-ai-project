@@ -102,3 +102,36 @@ fixture and policy inventory. Candidate worktree changes the `settings.yaml`
 model line only. Current pricing rows and judge configuration live in the
 common commit. Main keeps the incumbent pending the gate. Results, semantic
 validation and the decision will be appended after measuring.
+
+## Measured decision — December 10, 2026
+
+**Hold. Retain `gemini-3.5-flash-lite`.** The candidate's slowest turn was
+45.025 seconds, above the 45-second cap. Its unusual-task grounded sweep
+score declined by 16.67 percentage points, with a 95% interval of −18.35 to
+−14.98 points. The combined semantic quality bars remain unresolved. A new
+candidate can reopen the decision by meeting the operational limits, clearing
+the prespecified quality bars with validated judging, and showing no stratum
+regression.
+
+Both arms completed the same 32 tasks over 16 sweeps, k=3, with no unfinished
+runs or unpriced calls. The prediction was pushed at `fb98f4d`. The incumbent
+ran on that commit and the candidate ran on `2968efb`.
+
+| Measure | Incumbent | Candidate | Preregistered limit |
+| --- | ---: | ---: | ---: |
+| Grounded check passes | 504/512 | 459/512 | See stratum and launch bars |
+| Grounded pass@3 | 99.89% | 90.62% | Report only |
+| Grounded pass^3 | 96.45% | 88.00% | 80% lower interval bound after semantic grading |
+| Cost, 16 sweeps | $0.409216 | $0.429755 | Report only |
+| Cost per session P50/P99 | $0 / $0.006201 | $0 / $0.006261 | P99 ≤ $0.030 |
+| Wall latency per session P50/P99 | 0.170 s / 9.209 s | 0.154 s / 27.771 s | P99 ≤ 30 s |
+| Median/slowest turn | 0.043 s / 10.776 s | 0.038 s / 45.025 s | Slowest ≤ 45 s |
+
+Grounded performance per task and stratum is in the
+[comparison table](../../docs/evaluation-model-comparison.md). The
+[incumbent summary](../../eval/thresholds/release-current-grounded.json)
+and [candidate summary](../../eval/thresholds/release-candidate-grounded.json)
+contain the run IDs, interval inputs, and guardrail measurements. The nine
+judge-required cases account for 144 saved runs per arm and lack validated
+semantic verdicts. The operating-limit failure is sufficient to keep the
+incumbent configured while those verdicts remain pending.

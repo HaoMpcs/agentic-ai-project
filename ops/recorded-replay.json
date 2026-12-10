@@ -1,0 +1,33 @@
+{
+  "trace": "results/release-current/release-current-launch_18_long_case-s02-4ef646.trace.jsonl",
+  "recorded_effects": {
+    "SYN-REPLY-569af4bbf45af916": {
+      "question": "SYN-Q-session",
+      "status": "pending",
+      "line": 61
+    }
+  },
+  "terminal_events": [
+    {
+      "line": 74,
+      "reason": "session_spend_cap"
+    },
+    {
+      "line": 82,
+      "reason": "follow_up"
+    }
+  ],
+  "recorded_grounded_check": [
+    {
+      "line": 89,
+      "passed": false,
+      "outcome": "completed"
+    }
+  ],
+  "tool_call_count": 12,
+  "first_recorded_tool_error": {
+    "line": 44,
+    "tool": "course_read_document",
+    "error": "permanent"
+  }
+}

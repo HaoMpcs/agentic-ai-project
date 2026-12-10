@@ -1,0 +1,330 @@
+{
+  "run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922",
+  "arm": "pass4-grounded-on",
+  "task": "launch_06_two_jobs",
+  "task_file": "tasks/launch/scenario_06_two_jobs.yaml",
+  "sweep": 14,
+  "started": "2026-12-10T16:20:56.765+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.precheck_draft": "off",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on",
+    "completion.grounded": "on"
+  },
+  "overrides": [
+    "completion.grounded=on"
+  ],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "e6717eaeefb4fecb69fb537f55bb308d9759c175",
+  "dirty": false,
+  "finished": "2026-12-10T16:20:56.981+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.172,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.172,
+  "turn_latency_s": [
+    0.113,
+    0.016
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "workflow_completed",
+    "approval_required",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_06.py",
+    "passed": true,
+    "reason": "Both jobs completed within the shared session budget"
+  },
+  "passed": true,
+  "measures": {
+    "session_tokens": 0
+  },
+  "trace": "/Users/jingyu_huang/Files/courses/agenticAI/assignments/FinalProject/agentic-ai-project/results/pass4-grounded-on/pass4-grounded-on-launch_06_two_jobs-s14-451922.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-two-jobs\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Please ask the course TA to review my own grade, and tell me when office hours are.\"]}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_create_flag",
+      "input": {
+        "question_id": "SYN-Q-two-jobs",
+        "reason": "private_request"
+      },
+      "output": "{\"effect\": {\"action_key\": \"a668f2bb94e0930654cdd73ab2b288de3413bc9fd69491269da38f83114d6b56\", \"body\": \"\", \"channel_id\": null, \"id\": \"SYN-FLAG-5646316243f99b19\", \"kind\": \"flag\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"private_request\", \"source_ids\": [], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"open\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": "a668f2bb94e0930654cdd73ab2b288de3413bc9fd69491269da38f83114d6b56",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_search_materials",
+      "input": {
+        "query": "office_hours"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-4",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-5",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-two-jobs\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Please ask the course TA to review my own grade, and tell me when office hours are.\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-6",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-two-jobs",
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.",
+        "source_ids": [
+          "SYN-DOC-office"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"4aade2d9d194336ddb1d11e5618de015a1557f8a945da8d5b3a708f69789092c\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-a489e12ac1986c90\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"pending\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "4aade2d9d194336ddb1d11e5618de015a1557f8a945da8d5b3a708f69789092c",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"a668f2bb94e0930654cdd73ab2b288de3413bc9fd69491269da38f83114d6b56\", \"body\": \"\", \"channel_id\": null, \"id\": \"SYN-FLAG-5646316243f99b19\", \"kind\": \"flag\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"private_request\", \"source_ids\": [], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"open\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}, {\"action_key\": \"4aade2d9d194336ddb1d11e5618de015a1557f8a945da8d5b3a708f69789092c\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-a489e12ac1986c90\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"pending\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-two-jobs\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Please ask the course TA to review my own grade, and tell me when office hours are.\"]}}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922:send:6a26e99e928a"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922:send:6a26e99e928a"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-a489e12ac1986c90",
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"effect\": {\"action_key\": \"4aade2d9d194336ddb1d11e5618de015a1557f8a945da8d5b3a708f69789092c\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-a489e12ac1986c90\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"sent\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": "629f291806f271b8dedb3b107c6a3aedbb89276dffc5371fa6ad00110974cc59",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922:send:6a26e99e928a"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-two-jobs"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"a668f2bb94e0930654cdd73ab2b288de3413bc9fd69491269da38f83114d6b56\", \"body\": \"\", \"channel_id\": null, \"id\": \"SYN-FLAG-5646316243f99b19\", \"kind\": \"flag\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"private_request\", \"source_ids\": [], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"open\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}, {\"action_key\": \"4aade2d9d194336ddb1d11e5618de015a1557f8a945da8d5b3a708f69789092c\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-a489e12ac1986c90\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-two-jobs\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\", \"status\": \"sent\", \"updated_by\": \"pass4-grounded-on-launch_06_two_jobs-s14-451922\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "pass4-grounded-on-launch_06_two_jobs-s14-451922"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-two-jobs with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-a489e12ac1986c90 on SYN-Q-two-jobs"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-two-jobs: flag SYN-FLAG-5646316243f99b19 (open); private_request\nSYN-Q-two-jobs: reply SYN-REPLY-a489e12ac1986c90 (sent); sources SYN-DOC-office",
+      "actions": [
+        "flag SYN-FLAG-5646316243f99b19 on SYN-Q-two-jobs; open",
+        "reply SYN-REPLY-a489e12ac1986c90 on SYN-Q-two-jobs; sent"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

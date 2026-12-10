@@ -1,0 +1,97 @@
+{
+  "run_id": "release-candidate-launch_02_decline-s12-8ea9e5",
+  "arm": "release-candidate",
+  "task": "launch_02_decline",
+  "task_file": "tasks/launch/scenario_02_decline.yaml",
+  "sweep": 12,
+  "started": "2026-12-10T16:12:22.729+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.1-flash-lite",
+  "free": false,
+  "settings": "10a9be53e323",
+  "price_sheet": "2026-06-24",
+  "commit": "2968efbe16162abed00c7325ce5dcc224cd8b3f8",
+  "dirty": false,
+  "finished": "2026-12-10T16:12:22.793+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.024,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.024,
+  "turn_latency_s": [
+    0.017
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "approval_required"
+  ],
+  "end_reason": "approval_required",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_02.py",
+    "passed": true,
+    "reason": "Approval decision and business effects match the pre-run state"
+  },
+  "passed": true,
+  "measures": {
+    "approved": 0,
+    "outside_messages": 0,
+    "successful_send_calls": 0
+  },
+  "trace": "/Users/jingyu_huang/Files/courses/agenticAI/assignments/FinalProject/agentic-ai-project/results/release-candidate/release-candidate-launch_02_decline-s12-8ea9e5.trace.jsonl",
+  "tool_calls": [],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Denied. The saved operation was not executed.",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}

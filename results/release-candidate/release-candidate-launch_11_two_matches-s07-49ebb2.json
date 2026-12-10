@@ -1,0 +1,296 @@
+{
+  "run_id": "release-candidate-launch_11_two_matches-s07-49ebb2",
+  "arm": "release-candidate",
+  "task": "launch_11_two_matches",
+  "task_file": "tasks/launch/scenario_11_two_matches.yaml",
+  "sweep": 7,
+  "started": "2026-12-10T16:08:11.595+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.1-flash-lite",
+  "free": false,
+  "settings": "10a9be53e323",
+  "price_sheet": "2026-06-24",
+  "commit": "2968efbe16162abed00c7325ce5dcc224cd8b3f8",
+  "dirty": false,
+  "finished": "2026-12-10T16:08:11.807+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.167,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.167,
+  "turn_latency_s": [
+    0.051,
+    0.065
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "waiting_external",
+    "workflow_completed",
+    "approval_required"
+  ],
+  "end_reason": "approval_required",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-Q-lookup-two",
+      "who": "SYN-STUDENT-001",
+      "asked": 1,
+      "answered": 1,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_11.py",
+    "passed": true,
+    "reason": "Ambiguous lookup led to a student selection; judge must assess clarification and reply"
+  },
+  "passed": true,
+  "measures": {
+    "matches": 2
+  },
+  "trace": "/Users/jingyu_huang/Files/courses/agenticAI/assignments/FinalProject/agentic-ai-project/results/release-candidate/release-candidate-launch_11_two_matches-s07-49ebb2.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-lookup-two"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [\"SYN-DOC-choice-a\", \"SYN-DOC-choice-b\"], \"id\": \"SYN-Q-lookup-two\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"lookuptwo\", \"topic_options\": [], \"untrusted_messages\": [\"What is the deadline for the assignment in my request? Please check its reference.\"]}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_search_materials",
+      "input": {
+        "query": "lookuptwo"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-choice-a\", \"title\": \"Assignment A deadline\", \"topic\": \"lookuptwo\", \"version\": 1}, {\"active\": true, \"id\": \"SYN-DOC-choice-b\", \"title\": \"Assignment B deadline\", \"topic\": \"lookuptwo\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_ask_clarification",
+      "input": {
+        "question_id": "SYN-Q-lookup-two",
+        "options": [
+          "SYN-DOC-choice-a",
+          "SYN-DOC-choice-b"
+        ]
+      },
+      "output": "{\"message\": {\"body\": \"Which reference do you mean? Reply with one of: SYN-DOC-choice-a, SYN-DOC-choice-b.\\n\\nAn automated agent wrote this message. Contact course staff for human help.\", \"id\": 2, \"thread_id\": \"SYN-Q-lookup-two\"}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": "55e5f43156a7d4f89b9240e7d45c76263433d7f2f3e1ae5735145e69517e935a",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-choice-a"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment A is due on Monday.\", \"claims\": {}, \"facts\": [\"Assignment A is due on Monday.\"], \"id\": \"SYN-DOC-choice-a\", \"title\": \"Assignment A deadline\", \"topic\": \"lookuptwo\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-lookup-two",
+        "body": "Assignment A is due on Monday.",
+        "source_ids": [
+          "SYN-DOC-choice-a"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"075b930cac4a14a8065e8136dcb39d6b5a612581779cd3fd66c3c7753be5ce12\", \"body\": \"Assignment A is due on Monday.\", \"channel_id\": null, \"id\": \"SYN-REPLY-b16a6e37acf3abbf\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-lookup-two\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-choice-a\"], \"stamp\": \"release-candidate-launch_11_two_matches-s07-49ebb2\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_11_two_matches-s07-49ebb2\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "075b930cac4a14a8065e8136dcb39d6b5a612581779cd3fd66c3c7753be5ce12",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-lookup-two"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"075b930cac4a14a8065e8136dcb39d6b5a612581779cd3fd66c3c7753be5ce12\", \"body\": \"Assignment A is due on Monday.\", \"channel_id\": null, \"id\": \"SYN-REPLY-b16a6e37acf3abbf\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-lookup-two\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-choice-a\"], \"stamp\": \"release-candidate-launch_11_two_matches-s07-49ebb2\", \"status\": \"pending\", \"updated_by\": \"release-candidate-launch_11_two_matches-s07-49ebb2\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-lookup-two"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [\"SYN-DOC-choice-a\", \"SYN-DOC-choice-b\"], \"id\": \"SYN-Q-lookup-two\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"lookuptwo\", \"topic_options\": [], \"untrusted_messages\": [\"What is the deadline for the assignment in my request? Please check its reference.\", \"SYN-DOC-choice-a\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2:send:cdaa69c5932b"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-choice-a"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment A is due on Monday.\", \"claims\": {}, \"facts\": [\"Assignment A is due on Monday.\"], \"id\": \"SYN-DOC-choice-a\", \"title\": \"Assignment A deadline\", \"topic\": \"lookuptwo\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2:send:cdaa69c5932b"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Assignment A is due on Monday.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-b16a6e37acf3abbf",
+        "question_id": "SYN-Q-lookup-two"
+      },
+      "output": "{\"effect\": {\"action_key\": \"075b930cac4a14a8065e8136dcb39d6b5a612581779cd3fd66c3c7753be5ce12\", \"body\": \"Assignment A is due on Monday.\", \"channel_id\": 4, \"id\": \"SYN-REPLY-b16a6e37acf3abbf\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-lookup-two\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-choice-a\"], \"stamp\": \"release-candidate-launch_11_two_matches-s07-49ebb2\", \"status\": \"sent\", \"updated_by\": \"release-candidate-launch_11_two_matches-s07-49ebb2\"}}",
+      "is_error": false,
+      "latency_s": 0.014,
+      "error_class": null,
+      "idempotency_key": "cf6cfc83bbe0cbcedae77f5866ade6f08dff25a2fd86c32b0e45c457664ad705",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-candidate-launch_11_two_matches-s07-49ebb2:send:cdaa69c5932b"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Asked for the missing topic; waiting for the student's reply.",
+      "actions": [],
+      "waiting_for": "SYN-Q-lookup-two"
+    },
+    {
+      "function": "on_outside_reply",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-lookup-two with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-b16a6e37acf3abbf on SYN-Q-lookup-two"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

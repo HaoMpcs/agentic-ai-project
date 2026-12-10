@@ -18,19 +18,21 @@ submission. See [Milestone 2 report](docs/milestones/M2.md),
 
 Run `make setup`, export the configured model key in your shell, and run
 `make app`. For a free rehearsal, use `make app BACKEND=tests.m2_fakes:RuntimeAgent`.
-The configured model is in `settings.yaml`. A current golden-set sweep cost
-range is outstanding until the real final pilot and recorded sweeps exist.
+The configured model is `gemini-3.5-flash-lite`. Its 16 comparison sweeps
+cost an average of $0.02558, with a recorded range of $0.023646–$0.028062
+per 32-case sweep at the December 10, 2026 standard rates. Separate judge
+calls are excluded. [Measured model arms](experiments/releases/0001-model-change.md)
 
 | Component | Implementation | Current evidence |
 | --- | --- | --- |
-| Launch scenarios | `tasks/launch/`, `checks/launch.py`, `eval/golden/v1/manifest.yaml` | `python -m eval.run_golden` on 32 variants, plus two separate process restart tests. Real grading pending. |
+| Launch scenarios | `tasks/launch/`, `checks/launch.py`, `eval/golden/v1/manifest.yaml` | Live incumbent and candidate arms cover 32 variants and 16 sweeps each. Two restart tests run separately. |
 | Restart and wait | `tests/test_launch_20.py` and its two fixtures | `python -m unittest tests.test_launch_20 -v` |
-| Evaluation and release gate | `eval/metrics.py`, `eval/release.py`, `eval/thresholds/` | Unit tests. Formal thresholds, candidate model experiment and verdict pending. |
+| Evaluation and release gate | `eval/metrics.py`, `eval/release.py`, `eval/thresholds/` | Unit tests and the preregistered comparison. Candidate held on the measured operating limit. |
 | Saved-output judge | `eval/judge_runner.py`, `eval/judge/config.yaml` | Rubric and runner. Hand labels and held-out validation pending. |
 | Register and memory hardening | `docs/risk-register.md`, `sandbox/memory.py`, `tests/test_final_security.py` | Existing M2 control tests and new defensive checks. Full review and measurements pending. |
 | Spans, alerts and release identity | `observability/`, Queue and Traces | `tests.test_final_operations` |
 | Spend cap and kill switch | `sandbox/spend.py`, `observability/control.py` | `tests.test_final_operations`. Independent drill pending. |
-| Rollback, runbook and game day | `ops/runbook.md`, `ops/readiness.md` | Procedure and readiness rows recorded. Timed drill and game day pending. |
+| Rollback, runbook and game day | `ops/runbook.md`, `ops/readiness.md` | Timed local rehearsal recorded. External witness and blind rounds pending. |
 
 ```bash
 .venv/bin/python -m eval.run_golden --allow-draft --arm final-rehearsal --sweeps 3 --k 3 --backend tests.launch_fakes:DistinctBatchAgent
@@ -45,8 +47,11 @@ make check
 
 ## The team
 
-The [M2 report](docs/milestones/M2.md#the-team) records confirmed milestone
-ownership. Yani Wu contributed the evaluation and launch-scenario draft (commit `099b50e`). Jingyu Huang integrated the release tooling, operational controls and defensive boundaries. The team still needs to confirm pass and game-day owners.
+The [M2 report](docs/milestones/M2.md#the-team) records milestone ownership.
+Yani Wu contributed the evaluation and launch-scenario draft (commit `099b50e`).
+Jingyu Huang (CNetID: `jyhuang28`) integrated the release tooling, operational
+controls and defensive boundaries, ran the model comparison, and owns Pass 4.
+The team still needs to confirm the remaining report, pass and game-day owners.
 
 ## Milestone 2 requirements and status
 

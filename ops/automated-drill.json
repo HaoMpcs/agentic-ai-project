@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-10T16:06:13.481992+00:00",
+  "operator": "Codex automated rehearsal",
+  "outside_team_witness": null,
+  "model": "scripted mechanism test",
+  "candidate_release_id": "8d40befb826366dabe48d1e9ced500a337516173eb25c39784a3388e327b0966",
+  "restored_release_id": "ccc12569e9de2832f0b2145b39d8b9c94897eca033891ed737f49be85d94ccff",
+  "containment_seconds": 0.02,
+  "rollback_and_smoke_seconds": 0.677,
+  "blocked_session": "drill-blocked",
+  "blocked_span": "fc8dd945022e4a4a",
+  "effects_before_kill": 1,
+  "effects_after_kill": 1,
+  "restored_wait": "SYN-Q-clarify"
+}

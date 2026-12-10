@@ -1,5 +1,7 @@
 # Final integration — December 10, 2026
 
+Owner: Jingyu Huang (CNetID: jyhuang28).
+
 - Retained Yani Wu's 32 golden-set variants and two process restart tests from
   `099b50e`. Closed the durable-held-state gap after a reviewed single-case
   draft so a follow-up can read the saved result.
@@ -9,9 +11,11 @@
   persistent session usage barrier, composite Queue alerts and local dispatch
   control. Restrict saved preferences to allowed values with trusted
   provenance. Older synthetic state remains loadable for regression tests.
-- Final real model arms, human label validation, passes, witnessed drills and
-  the team video are outstanding. No new Assignment 7–9 code was imported
-  during integration.
+- Recorded the 24-run Gemini pilot and the two 512-run model arms. Kept the
+  incumbent after the candidate exceeded the preregistered latency limit.
+  Added case-level results, first-failure trace review and a timed local
+  kill-and-rollback rehearsal. Human label validation, witnessed drills and
+  the team video remain pending. No new Assignment 7–9 code was imported.
 
 # Final Part 1 — work in progress
 

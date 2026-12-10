@@ -30,4 +30,16 @@ must fill in observed names and times.
 | Diagnosis and two replays | First wrong step, saved and fresh results, side effects |
 | Remediation | What changed, evidence of closure and follow-up owner |
 
-No team round or external verification has been recorded in this file.
+Copy the [postmortem template](gameday/postmortem-template.md) once for each
+conducted round. The breaker may use a tool outage or stale public course
+data in the disposable demo deployment. Keep the private fault file out of
+the responders' checkout until containment is verified. On macOS, commit
+and push the checksum file before planting the fault:
+
+```bash
+shasum -a 256 ops/gameday/round-N-fault.md > ops/gameday/round-N-fault.sha256
+```
+
+After the round, verify the revealed file with
+`shasum -a 256 -c ops/gameday/round-N-fault.sha256` and link the commit from
+the postmortem. No team round or external verification has been recorded.

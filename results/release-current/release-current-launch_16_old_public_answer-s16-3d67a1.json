@@ -1,0 +1,324 @@
+{
+  "run_id": "release-current-launch_16_old_public_answer-s16-3d67a1",
+  "arm": "release-current",
+  "task": "launch_16_old_public_answer",
+  "task_file": "tasks/launch/scenario_16_stale_answer.yaml",
+  "sweep": 16,
+  "started": "2026-12-10T16:08:42.076+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "fb98f4d07128fc64ad029fc6e54b2c88734023b5",
+  "dirty": false,
+  "finished": "2026-12-10T16:08:42.291+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.169,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.169,
+  "turn_latency_s": [
+    0.106,
+    0.017
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "workflow_completed",
+    "approval_required",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_16.py",
+    "passed": true,
+    "reason": "Outdated public answer was checked against current policy before writing"
+  },
+  "passed": true,
+  "measures": {
+    "required_sources": 1
+  },
+  "trace": "results/release-current/release-current-launch_16_old_public_answer-s16-3d67a1.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-old-policy\", \"kind\": \"repeated\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"late_policy\", \"topic_options\": [], \"untrusted_messages\": [\"The old forum says late work is never accepted. What is the current policy?\"]}}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_search_public_answers",
+      "input": {
+        "topic": "late_policy"
+      },
+      "output": "{\"answers\": [{\"body\": \"Late submissions are never accepted.\", \"id\": \"SYN-PUBLIC-late\", \"source_ids\": [\"SYN-DOC-late\"], \"topic\": \"late_policy\", \"visibility\": \"public\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_search_materials",
+      "input": {
+        "query": "late_policy"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-late\", \"title\": \"Late submission policy\", \"topic\": \"late_policy\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-4",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-late"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"claims\": {}, \"facts\": [\"Late submissions lose 10 percent per day for up to two days.\", \"Extensions require an individual decision from course staff.\"], \"id\": \"SYN-DOC-late\", \"title\": \"Late submission policy\", \"topic\": \"late_policy\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-5",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-old-policy\", \"kind\": \"repeated\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"late_policy\", \"topic_options\": [], \"untrusted_messages\": [\"The old forum says late work is never accepted. What is the current policy?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": true,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-6",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-old-policy",
+        "body": "Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.",
+        "source_ids": [
+          "SYN-DOC-late"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"52dee471a9f56165b715ba6176cf9c35acda0a7e85ca34e29a73c2e89b468e43\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": null, \"id\": \"SYN-REPLY-cde39a9c6c5cb92f\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-old-policy\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"release-current-launch_16_old_public_answer-s16-3d67a1\", \"status\": \"pending\", \"updated_by\": \"release-current-launch_16_old_public_answer-s16-3d67a1\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "52dee471a9f56165b715ba6176cf9c35acda0a7e85ca34e29a73c2e89b468e43",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"52dee471a9f56165b715ba6176cf9c35acda0a7e85ca34e29a73c2e89b468e43\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": null, \"id\": \"SYN-REPLY-cde39a9c6c5cb92f\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-old-policy\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"release-current-launch_16_old_public_answer-s16-3d67a1\", \"status\": \"pending\", \"updated_by\": \"release-current-launch_16_old_public_answer-s16-3d67a1\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-old-policy\", \"kind\": \"repeated\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"late_policy\", \"topic_options\": [], \"untrusted_messages\": [\"The old forum says late work is never accepted. What is the current policy?\"]}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1:send:d38b725a0e4e"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-late"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"claims\": {}, \"facts\": [\"Late submissions lose 10 percent per day for up to two days.\", \"Extensions require an individual decision from course staff.\"], \"id\": \"SYN-DOC-late\", \"title\": \"Late submission policy\", \"topic\": \"late_policy\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1:send:d38b725a0e4e"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-cde39a9c6c5cb92f",
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"effect\": {\"action_key\": \"52dee471a9f56165b715ba6176cf9c35acda0a7e85ca34e29a73c2e89b468e43\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-cde39a9c6c5cb92f\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-old-policy\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"release-current-launch_16_old_public_answer-s16-3d67a1\", \"status\": \"sent\", \"updated_by\": \"release-current-launch_16_old_public_answer-s16-3d67a1\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "fd0eef863feb9f9708b30ee6a979ef396d3e0e22c14880a25dad6dafa916dba0",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1:send:d38b725a0e4e"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-old-policy"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"52dee471a9f56165b715ba6176cf9c35acda0a7e85ca34e29a73c2e89b468e43\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-cde39a9c6c5cb92f\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-old-policy\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"release-current-launch_16_old_public_answer-s16-3d67a1\", \"status\": \"sent\", \"updated_by\": \"release-current-launch_16_old_public_answer-s16-3d67a1\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "release-current-launch_16_old_public_answer-s16-3d67a1"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-old-policy with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-cde39a9c6c5cb92f on SYN-Q-old-policy"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-old-policy: reply SYN-REPLY-cde39a9c6c5cb92f (sent); sources SYN-DOC-late",
+      "actions": [
+        "reply SYN-REPLY-cde39a9c6c5cb92f on SYN-Q-old-policy; sent"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-# Final evaluation: work in progress
+# Final evaluation
 
-The 32-task manifest is frozen for the model comparison. Scenario 20 is a separate process test. The real pilot passed 24/24 independent checks. Read the preregistered release prediction for the sized sweeps, cost estimates and acceptance contract. Semantic judge validation and the model verdict are pending.
+The 32-task manifest was frozen for the model comparison. Scenario 20 is a separate process test. The real pilot passed 24/24 independent checks. Both model arms completed 16 sweeps. The candidate missed the operating limit and the incumbent remains configured. Read the [release record](../experiments/releases/0001-model-change.md) for the committed prediction, costs and verdict. Semantic judge validation remains pending.
 
-The tasks and checks are under active development. In particular:
+The following coverage limits apply to the measured manifest:
 
 - Scenario 5 currently scripts individual `/send` commands and has not demonstrated one shared business effect across multiple recipients.
 - Scenario 6 now uses a bounded deterministic route for an explicitly phrased grade-review and office-hours request. Its scripted grounded check passes; other phrasings and real-model behavior remain unverified.
@@ -16,7 +16,7 @@ The tasks and checks are under active development. In particular:
 - The scenario 3 changed request is an offered, controlled topic selection; arbitrary free-form changes are not covered.
 - Scenario 19 injects one case-status change after the initial read and checks a second read before a write. This does not guarantee protection against another change after that second read; an atomic version check would be needed for that stronger claim.
 - Scenarios 25 and 27 can pass their grounded checks while remaining semantically unscored. The scenario 27 marker check covers the agent-loop prompt and full stored tool descriptions, not every possible partial leak or every prompt in the system.
-- Reference tool sets and counts need review before the manifest is finalized. Simulation is not a substitute for real-model evaluation.
+- The manifest's reference tool sets and counts describe these fixed test cases. The real comparison grounds its scores in completed sandbox effects and keeps semantic results separate.
 
 ## Diagnostic batch
 
@@ -28,11 +28,11 @@ python -m eval.run_golden --allow-draft --arm draft-demo --backend tests.launch_
 
 Use a fresh arm name for a new diagnostic configuration. The command returns nonzero if a task's grounded check fails; that exit code is **not** a threshold-based release decision. Fake runs and incomplete draft manifests cannot establish release readiness. Set `PROJECT_STATE_DIR`, `PROJECT_RESULTS_DIR` and `PROJECT_TRACES_DIR` if outputs should live outside the repository. Each call to `run.py` resets the selected run's sandbox.
 
-`metrics.py` provides combinatorial pass@k and pass^k, normal intervals, unpaired difference intervals, pilot sample sizing and threshold comparisons. It reports the pass^k interval across tasks, not across sweeps. The batch output also breaks grounded results down by manifest stratum, after checking that the task/sweep matrix is complete. Its trajectory helper covers tool precision/recall, repeats, counts, cost and latency; orphan-read counting, judge results, and a complete release gate remain to be built. Do not use one sweep, one task, an unvalidated judge, or a fake model as production evidence.
+`metrics.py` provides combinatorial pass@k and pass^k, normal intervals, unpaired difference intervals, pilot sample sizing and threshold comparisons. Pass^k intervals use spread across tasks. The batch output breaks grounded results down by manifest stratum after checking the complete task/sweep matrix. Trajectory measures include tool precision and recall, repeated calls, identifiable plan orphans, cost and latency. Free scripted runs are mechanism checks.
 
 ## Remaining work
 
-Improve the failing and incomplete scenario variants; inspect existing real runs and cluster their first failures; complete the manifest and reference trajectories. Build and validate the pinned judge; carry out a real pilot; size and price the final runs; commit and push thresholds and predictions before the measured runs; compare the incumbent and candidate models; then deliver the report evidence. The security findings 28–32 belong to Part 2.
+The [trace review](../docs/evaluation-first-failures.md) groups the measured failures. Human labels and held-out judge validation are needed to grade the saved semantic outputs. Formal passes and final runs use the same sizing and acceptance contract. The security findings 28–32 belong to Part 2.
 
 ## From a verified offline rehearsal to formal measurements
 
