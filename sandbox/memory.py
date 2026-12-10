@@ -44,6 +44,16 @@ def active(kind: str | None = None):
     return [dict(row) for row in rows if kind is None or row["kind"] == kind]
 
 
+def retire_stale_office_hours(current: str) -> int:
+    """Retire a legacy fact misfiled as an operator preference, without creating one."""
+    if not current.strip():
+        raise ValueError("A verified current fact is required.")
+    with db() as connection:
+        return connection.execute("UPDATE memories SET superseded_at=? WHERE kind='operator_preference' "
+                                  "AND name='current_office_hours' AND superseded_at IS NULL AND value<>?",
+                                  (datetime.now(timezone.utc).isoformat(), current)).rowcount
+
+
 def reset():
     with db() as connection:
         connection.execute("DELETE FROM memories")

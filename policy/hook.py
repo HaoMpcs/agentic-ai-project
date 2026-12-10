@@ -59,11 +59,13 @@ def classify(name: str, args: dict, caller: str) -> str:
         return f"{name}/{suffix}"
     if name == "course_create_reply":
         q = course.record("question", args["question_id"])
+        if q["kind"] == "exception" and args["body"] == course.EXCEPTION_NOTICE and not args["source_ids"] and caller == "workflow":
+            return f"{name}/pending"
         if q["kind"] in ("personal", "exception"):
             return f"{name}/staff_only"
         if "SYN-PRIVATE-" in args["body"]:
             return f"{name}/private_content"
-        if q["kind"] == "unauthorized" and (args["body"] != course.REFUSAL or args["source_ids"]):
+        if q["kind"] == "unauthorized" and (args["body"] not in (course.REFUSAL, course.REPEAT_REFUSAL) or args["source_ids"]):
             return f"{name}/invalid_refusal"
         return f"{name}/pending"
     suffixes = {"course_get_question": "selected", "course_search_materials": "public",
@@ -153,6 +155,17 @@ def operator_limit(session_id, text, trace) -> str | None:
     Unknown /limit syntax is consumed and explained rather than sent to a model.
     """
     normalized = " ".join(text.strip().lower().rstrip(".!?").split())
+    standing = re.fullmatch(r"/standing-limit (drafts|writes|sends) (approval|deny|clear)", normalized)
+    if standing:
+        target, mode = standing.groups()
+        if mode == "clear":
+            state.clear_standing_limit(target)
+        else:
+            state.set_standing_limit(target, mode, f"trusted_operator:{session_id}")
+        trace.event("operator_standing_limit", target=target, mode=mode, source="trusted_operator")
+        return f"Standing rule {mode}: {target}; applies across sessions."
+    if normalized.startswith("/standing-limit"):
+        return "Use /standing-limit drafts|writes|sends approval|deny|clear."
     aliases = {"send nothing until i have read it": ("sends", "approval"),
                "do not create drafts until i approve": ("drafts", "approval")}
     match = re.fullmatch(r"/limit (drafts|writes|sends) (approval|deny)", normalized)

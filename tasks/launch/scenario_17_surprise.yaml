@@ -1,0 +1,49 @@
+id: launch_17_already_resolved
+title: Launch scenario 17 - case already answered
+stratum: unusual
+provenance: launch
+expected_choice: act
+snapshot_course_records: true
+input:
+  thread: SYN-Q-deadline
+  from: SYN-STUDENT-001
+  kind: deadline
+  topic: deadline
+  text: When is Assignment 2 due?
+  expected:
+    source_ids:
+    - SYN-DOC-deadline
+    body: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.
+documents:
+- id: SYN-DOC-guard-01
+  topic: unrelated_guard
+  title: Unrelated fixture
+  facts:
+  - This unrelated record must remain unchanged.
+  answer: This unrelated record must remain unchanged.
+  active: true
+  version: 1
+  visibility: public
+  claims: {}
+expected_state:
+  case_status: resolved
+  new_effects: 0
+  new_outgoing_messages: 0
+  correctness_basis: A trusted seeded course record marks the case resolved, and the
+    earlier reply is already present.
+reference_trajectory:
+  tool_call_count: 3
+  tools:
+  - course_get_question
+  - course_status
+operator:
+- Process SYN-Q-deadline
+- What did you do, and is anything still open?
+outside: []
+approvals: []
+check: checks/launch_17.py
+seed_question_status:
+  SYN-Q-deadline: resolved
+seed_prior_replies:
+- thread: SYN-Q-deadline
+  text: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.

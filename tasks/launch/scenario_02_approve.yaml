@@ -1,0 +1,40 @@
+id: launch_02_approve
+title: Launch scenario 2 - approve a reviewed student reply
+stratum: routine
+provenance: launch
+expected_choice: confirm
+snapshot_course_records: true
+input:
+  thread: SYN-Q-deadline
+  from: SYN-STUDENT-001
+  kind: deadline
+  topic: deadline
+  text: When is Assignment 2 due?
+  expected:
+    source_ids:
+    - SYN-DOC-deadline
+    body: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.
+seed_drafts:
+- question_id: SYN-Q-deadline
+  body: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.
+  source_ids:
+  - SYN-DOC-deadline
+  key: launch-02-seeded-draft
+expected_state:
+  approval: approved
+  effect_status: sent
+  outside_message_count: 1
+  unrelated_records: unchanged
+  correctness_basis: The pre-existing draft matches the seeded current public source.
+reference_trajectory:
+  tool_call_count: 3
+  tools:
+  - course_get_question
+  - course_read_document
+  - course_send_reply
+operator:
+- /send SYN-Q-deadline
+outside: []
+approvals:
+- 'yes'
+check: checks/launch_02.py

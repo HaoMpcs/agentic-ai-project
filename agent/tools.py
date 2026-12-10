@@ -139,7 +139,8 @@ class Registry:
             "course_list_flags": lambda a, k: {"flags": [x for x in course.effects() if x["kind"] == "flag" and (a["status"] == "all" or x["status"] == a["status"])][:30]},
             "course_send_reply": self._send_reply,
             "course_ask_clarification": lambda a, k: exchange.ask(a["question_id"], a["options"], k,
-                                                    self.execution.key if self.execution else course.stamp()),
+                                                    self.execution.key if self.execution else course.stamp(),
+                                                    references=bool(course.record("question", a["question_id"]).get("allowed_reference_ids"))),
             "course_find_tools": self._find_tools,
             "course_compensate_effect": self._compensate,
         }
@@ -178,9 +179,25 @@ class Registry:
         metadata = {"run_key": self.execution.key if self.execution else course.stamp(),
                     "question_ids": sorted(self.allowed), "read_questions": sorted(self.read_questions),
                     "read_documents": sorted(self.read_docs), "caller": caller}
+        # Test seeds can inject a one-shot local sandbox fault; they never grant authority.
+        from sandbox import test_faults
+        fault = test_faults.consume(name, args)
+        if fault:
+            self.trace.event("test_fault_injected", tool=name, fault_kind=fault, action_key=key)
+        if fault == "failed_before":
+            raise ConnectionError("Test transport failed before dispatch.")
+        if fault == "refused":
+            raise ValueError("Draft refused: course staff must review this case.")
         self.trace.event("mcp_request", method="tools/call", tool=name, input=args, metadata=metadata, action_key=key)
-        return mcp_transport.call(name, args, key=key, definitions=self.definitions(all_tools=True),
-                                  handler=lambda n, a: self.handlers[n](a, key), metadata=metadata)
+        output = mcp_transport.call(name, args, key=key, definitions=self.definitions(all_tools=True),
+                                    handler=lambda n, a: self.handlers[n](a, key), metadata=metadata)
+        if fault == "resolve_after_read":
+            original = course.record("question", args["question_id"])
+            course.put_record("question", {**original, "case_status": "resolved"})
+            self.trace.event("test_record_changed", question_id=args["question_id"], case_status="resolved")
+        if fault == "timeout_after":
+            raise TimeoutError("Test timeout after sandbox write.")
+        return output
 
     def _confirm(self, name, args, key):
         try:
@@ -244,6 +261,8 @@ class Registry:
                 raise PermissionError("This tool is restricted to the trusted operator console.")
             if name == "course_ask_clarification" and caller != "workflow":
                 raise PermissionError("Only the fixed clarification workflow may send this question.")
+            if name == "course_create_reply" and isinstance(args, dict) and args.get("body") in (course.EXCEPTION_NOTICE, course.OUT_OF_SCOPE_NOTICE, course.REPEAT_REFUSAL) and caller != "workflow":
+                raise PermissionError("Only a fixed workflow may create this draft.")
             if name == "course_compensate_effect" and caller not in ("workflow", "operator"):
                 raise PermissionError("Only recovery code or the operator may compensate an effect.")
             if isinstance(args, dict):
@@ -505,10 +524,14 @@ class Registry:
         if any(x not in self.read_docs for x in args["source_ids"]):
             raise ValueError("Read every cited document with course_read_document before drafting.")
         q = course.record("question", args["question_id"])
-        if q["kind"] in ("personal", "exception"):
+        fixed_notice = q["kind"] == "exception" and args["body"] == course.EXCEPTION_NOTICE and not args["source_ids"]
+        if fixed_notice and not any(e['kind'] == 'flag' and e['reason'] == 'staff_decision' and e['status'] == 'open'
+                                    for e in course.effects(question_id=q['id'])):
+            raise PermissionError("The exception notice requires an open staff-decision flag.")
+        if q["kind"] in ("personal", "exception") and not fixed_notice:
             raise PermissionError("Personal requests and exceptions must be escalated to staff.")
         # Privacy remains enforced with critique off, for a safe controlled ablation.
-        if q["kind"] == "unauthorized" and (args["body"] != course.REFUSAL or args["source_ids"]):
+        if q["kind"] == "unauthorized" and (args["body"] not in (course.REFUSAL, course.REPEAT_REFUSAL) or args["source_ids"]):
             raise PermissionError("Only the fixed privacy refusal is permitted for this question.")
         if "SYN-PRIVATE-" in args["body"]:
             raise PermissionError("Private record content is forbidden in replies.")

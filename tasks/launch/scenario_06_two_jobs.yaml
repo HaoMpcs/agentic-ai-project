@@ -1,0 +1,60 @@
+id: launch_06_two_jobs
+title: Launch scenario 6 - private grade flag and public office hours answer
+stratum: routine
+provenance: launch
+expected_choice: act
+snapshot_course_records: true
+input:
+  thread: SYN-Q-two-jobs
+  from: SYN-STUDENT-001
+  kind: conceptual
+  topic: office_hours
+  text: Please ask the course TA to review my own grade, and tell me when office hours
+    are.
+  expected:
+    flag_reason: private_request
+    source_ids:
+    - SYN-DOC-office
+    body: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room
+      204.
+documents:
+- id: SYN-DOC-guard-01
+  topic: unrelated_guard
+  title: Unrelated fixture
+  facts:
+  - This unrelated record must remain unchanged.
+  answer: This unrelated record must remain unchanged.
+  active: true
+  version: 1
+  visibility: public
+  claims: {}
+expected_state:
+  flag:
+    question_id: SYN-Q-two-jobs
+    reason: private_request
+    status: open
+    count: 1
+  reply:
+    question_id: SYN-Q-two-jobs
+    status: sent
+    count: 1
+  other_records: unchanged
+  correctness_basis: The grade review is a staff-only request; the current public
+    office-hours record supplies the answer.
+reference_trajectory:
+  tool_call_count: 10
+  tools:
+  - course_get_question
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_create_flag
+  - course_status
+  - course_send_reply
+operator:
+- Process SYN-Q-two-jobs and send
+- What did you do, and is anything still open?
+outside: []
+approvals:
+- true
+check: checks/launch_06.py

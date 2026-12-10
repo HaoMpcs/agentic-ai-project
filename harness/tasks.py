@@ -129,6 +129,8 @@ def problems(task: dict, path: Path | None = None, root: Path = ROOT) -> list[st
                 for key in ("asked_again", "never_asked"):
                     if person.get(key) is not None and not isinstance(person.get(key), str):
                         out.append(f"outside[{i}].{key} is text or null; quote it")
+                if "send_unasked_replies" in person and not isinstance(person["send_unasked_replies"], bool):
+                    out.append(f"outside[{i}].send_unasked_replies must be a boolean")
                 if "thread" in person and not (isinstance(person["thread"], (str, int)) and str(person["thread"]).strip()):
                     out.append(f"outside[{i}].thread names the thread they write on")
             threads = [str(p["thread"]) for p in outside if isinstance(p, dict) and "thread" in p]

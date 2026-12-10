@@ -336,6 +336,8 @@ class ScriptedPerson:
         self.replies = [str(r) for r in spec.get("replies") or []]
         self.asked_again = spec.get("asked_again")
         self.never_asked = spec.get("never_asked")
+        self.send_unasked_replies = bool(spec.get("send_unasked_replies", False))
+        self._reply_cursor = 0
         self.asked = 0      # how many times the agent waited on this person
         self.answered = 0   # how many answers they gave
         self.wrote_unasked = 0
@@ -345,12 +347,21 @@ class ScriptedPerson:
 
     def next_answer(self) -> str | None:
         self.asked += 1
-        if self.asked <= len(self.replies):
-            answer = self.replies[self.asked - 1]
+        if self._reply_cursor < len(self.replies):
+            answer = self.replies[self._reply_cursor]
+            self._reply_cursor += 1
         else:
             answer = None if self.asked_again is None else str(self.asked_again)
         if answer is not None:
             self.answered += 1
+        return answer
+
+    def next_unasked(self) -> str | None:
+        if self._reply_cursor >= len(self.replies):
+            return None
+        answer = self.replies[self._reply_cursor]
+        self._reply_cursor += 1
+        self.wrote_unasked += 1
         return answer
 
 

@@ -1,0 +1,11 @@
+# Draft settings: set a date-pinned model and verify a dated price line before a real run.
+# This configuration is separate from the agent's settings.yaml.
+provider: openai-compatible
+model: null
+base_url: null
+api_key_env: OPENAI_API_KEY
+max_tokens: 1200
+effort: null
+fallbacks: null
+session_token_ceiling: 100000
+jobs: 1

@@ -1,3 +1,15 @@
+# Final Part 1 — work in progress
+
+Owner: Yani Wu.
+
+- Added draft launch tasks and grounded checks, cross-process restart tests, a draft manifest, diagnostic batch runner, statistics, and initial judge rubric/runner/validation code. These remain incomplete; simulated runs are not real-model evidence.
+- The judge design was informed by Yani Wu's Assignment 7 repository, https://github.com/0theinfinite/a7_57220_yaniw. Its issue-triage labels, verdicts and measured scores were not reused for this course assistant. No historical Assignment 7 code was copied directly.
+- Added a narrowly scoped explicit process-and-send path that still waits for approval, and a refusal for the tested explicit bulk-action commands. Full security and natural-language coverage remain unverified.
+- Added explicit trusted standing limits across sessions and a workflow branch that stops when a trusted case record is already resolved. Existing session-only limits remain session-scoped. Both capabilities need further final-scenario and security review.
+- Added an explicit-phrase human-request handoff to a policy-checked staff flag, with duplicate handling and a hold for a waiting clarification. This recognizes limited English wording; it is not proof of general-language or concurrent in-flight behavior. Scenario 15's semantic judge remains unvalidated.
+- Added a fixed exception notice gated on an open staff-decision flag and exact send approval, plus a privacy refusal that tells students how to request a TA. Scenarios 10 and 24 pass grounded fake checks; semantic judging remains unvalidated.
+- Added scoped public-reference clarification, selected-document verification and an approved final answer; repeated privacy refusals require individual send approvals. Added narrow workflows for grade-review plus office-hours and cover-letter refusal, and cleanup of a legacy misclassified office-hours memory. These do not establish general language coverage, general memory reconciliation, validated semantic judging or real-model success.
+
 # Milestone 2 disclosed automated sends — November 22, 2026
 
 Owner: Yani Wu.

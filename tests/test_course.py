@@ -28,6 +28,10 @@ class CourseTests(ScratchTest):
 
     def test_all_main_and_development_tasks_through_runner(self):
         for path in sorted(Path("tasks").rglob("*.yaml")):
+            # Launch scenarios have their own scenario-specific tests and some
+            # deliberately expose capabilities that the M2 fake cannot perform.
+            if "launch" in path.parts:
+                continue
             with self.subTest(task=path):
                 backend = "tests.fakes:RevisingPlanner" if "checkpoint" in str(path) else "tests.fakes:GoodAgent"
                 planned = path.name == "batch_questions.yaml" or "checkpoint" in str(path)

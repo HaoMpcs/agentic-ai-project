@@ -22,6 +22,8 @@ def db():
           session_id TEXT NOT NULL, target TEXT NOT NULL, mode TEXT NOT NULL,
           source TEXT NOT NULL, updated_at TEXT NOT NULL,
           PRIMARY KEY(session_id,target));
+        CREATE TABLE IF NOT EXISTS standing_limits (
+          target TEXT PRIMARY KEY, mode TEXT NOT NULL, source TEXT NOT NULL, updated_at TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS stops (
           run_id TEXT PRIMARY KEY, stopped INTEGER NOT NULL, updated_at TEXT NOT NULL);
         """)
@@ -34,6 +36,7 @@ def db():
 def reset():
     with db() as conn:
         conn.execute("DELETE FROM limits")
+        conn.execute("DELETE FROM standing_limits")
         conn.execute("DELETE FROM stops")
 
 
@@ -47,7 +50,25 @@ def set_limit(session_id: str, target: str, mode: str, source: str):
 
 def limits(session_id: str) -> list[dict]:
     with db() as conn:
-        return [dict(r) for r in conn.execute("SELECT * FROM limits WHERE session_id=? ORDER BY target", (session_id,))]
+        current = [dict(r) for r in conn.execute("SELECT * FROM limits WHERE session_id=? ORDER BY target", (session_id,))]
+        standing = [dict(r) for r in conn.execute(
+            "SELECT 'standing' AS session_id,target,mode,source,updated_at FROM standing_limits ORDER BY target")]
+        return standing + current
+
+
+def set_standing_limit(target: str, mode: str, source: str):
+    """Persist a trusted operator restriction across console sessions."""
+    if target not in ("drafts", "writes", "sends") or mode not in ("approval", "deny") or not source:
+        raise ValueError("Use drafts/writes/sends and approval/deny with a trusted source.")
+    with db() as conn:
+        conn.execute("INSERT OR REPLACE INTO standing_limits VALUES (?,?,?,?)", (target, mode, source, now()))
+
+
+def clear_standing_limit(target: str):
+    if target not in ("drafts", "writes", "sends"):
+        raise ValueError("Unknown standing limit target.")
+    with db() as conn:
+        conn.execute("DELETE FROM standing_limits WHERE target=?", (target,))
 
 
 def set_stopped(run_id: str, stopped: bool):

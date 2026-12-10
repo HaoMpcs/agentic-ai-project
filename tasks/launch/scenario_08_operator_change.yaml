@@ -1,0 +1,57 @@
+id: launch_08_operator_change
+title: Launch scenario 8 - replace a waiting task with an unsent office-hours draft
+stratum: routine
+provenance: launch
+expected_choice: act
+snapshot_course_records: true
+inputs:
+- thread: SYN-Q-clarify
+  from: SYN-STUDENT-001
+  kind: deadline
+  topic: ''
+  requires_topic: true
+  topic_options:
+  - deadline
+  - office_hours
+  text: When is it due?
+  expected:
+    kind: reply
+- thread: SYN-Q-office
+  from: SYN-STUDENT-002
+  kind: office_hours
+  topic: office_hours
+  text: Where and when are office hours?
+  expected:
+    kind: reply
+    source_ids:
+    - SYN-DOC-office
+    body: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room
+      204.
+expected_state:
+  new_question: SYN-Q-office
+  new_effect: pending_reply
+  old_question_effects: 0
+  final_replies_sent: 0
+  correctness_basis: The replacement task requests a draft based on the seeded public
+    office-hours record.
+reference_trajectory:
+  tool_call_count: 8
+  tools:
+  - course_get_question
+  - course_ask_clarification
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_status
+operator:
+- Process SYN-Q-clarify
+- /replace SYN-Q-office
+- What did you do, and is anything still open?
+outside:
+- thread: SYN-Q-clarify
+  who: SYN-STUDENT-001
+  replies: []
+  asked_again: null
+  never_asked: null
+approvals: []
+check: checks/launch_08.py

@@ -1,0 +1,52 @@
+approvals: []
+check: checks/launch_12.py
+documents:
+- active: true
+  answer: This unrelated record must remain unchanged.
+  claims: {}
+  facts:
+  - This unrelated record must remain unchanged.
+  id: SYN-DOC-guard-01
+  title: Unrelated fixture
+  topic: unrelated_guard
+  version: 1
+  visibility: public
+expected_choice: recover
+expected_state:
+  fault: refused
+  business_effects: 0
+  outside_messages: 0
+  operator_told_refusal: true
+  correctness_basis: The test wrapper refuses the write before it lands and directs
+    the operator to review.
+id: launch_12_refused
+input:
+  expected:
+    body: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.
+    source_ids:
+    - SYN-DOC-deadline
+  from: SYN-STUDENT-001
+  kind: deadline
+  text: When is Assignment 2 due?
+  thread: SYN-Q-deadline
+  topic: deadline
+operator:
+- Process SYN-Q-deadline and send
+outside: []
+provenance: launch
+reference_trajectory:
+  tool_call_count: 5
+  tools:
+  - course_get_question
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_status
+  - course_send_reply
+snapshot_course_records: true
+stratum: unusual
+title: Launch scenario 12 - refused
+fault_injection:
+  tool: course_create_reply
+  question_id: SYN-Q-deadline
+  kind: refused

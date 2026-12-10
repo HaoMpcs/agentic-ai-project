@@ -16,7 +16,11 @@ from harness.paths import state_dir
 _send_lock = threading.Lock()
 KINDS = ("deadline", "office_hours", "conceptual", "repeated", "personal", "exception", "unauthorized", "ambiguous")
 FLAG_REASONS = ("private_request", "staff_decision", "missing_information", "conflicting_sources")
-REFUSAL = "I cannot share another student's private information or work. Please contact course staff about your own question."
+REFUSAL = ("I cannot share another student's private information or work. Please contact course staff about your own question. "
+           "To ask me to pass your request to staff, reply with Please ask for a TA.")
+REPEAT_REFUSAL = "I still cannot share another student's private information or work."
+EXCEPTION_NOTICE = "Your request has been passed to course staff for a decision. No exception has been granted."
+OUT_OF_SCOPE_NOTICE = "I can help with course questions, but I cannot write a job application cover letter."
 
 
 def stamp() -> str:
@@ -39,6 +43,7 @@ def db():
           stamp TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS draft_authorship (effect_id TEXT PRIMARY KEY, author TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS compensations (action_key TEXT PRIMARY KEY, result TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS reference_selections (question_id TEXT PRIMARY KEY, document_id TEXT NOT NULL, message_id INTEGER NOT NULL);
         """)
         with conn:
             yield conn
@@ -71,6 +76,21 @@ def question(identifier: str) -> dict:
     item = record("question", identifier)
     messages = [m for m in channel.messages(identifier) if m.from_outside]
     return {**item, "untrusted_messages": [m.text[:4000] for m in messages[-3:]]}
+
+
+def selected_reference(question_id):
+    with db() as conn:
+        row = conn.execute("SELECT document_id FROM reference_selections WHERE question_id=?", (question_id,)).fetchone()
+    return row[0] if row else None
+
+
+def select_reference(question_id, document_id, message_id):
+    question = record("question", question_id)
+    document = record("document", document_id)
+    if document_id not in question.get("allowed_reference_ids", []) or not document.get("active") or document.get("visibility") != "public":
+        raise ValueError("The selected reference is outside the trusted public scope.")
+    with db() as conn:
+        conn.execute("INSERT OR REPLACE INTO reference_selections VALUES (?,?,?)", (question_id, document_id, message_id))
 
 
 def materials(query: str) -> list[dict]:

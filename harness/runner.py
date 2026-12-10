@@ -120,10 +120,17 @@ def play(task: dict, run_id: str, played: Played | None = None) -> Played:
                     continue
                 person.wrote_unasked += 1
                 _after(turns.outside_reply(thread, person.never_asked, sender=person.name), script, answers, played)
+            if person.send_unasked_replies:
+                thread = _concrete_thread(channel, person)
+                if thread is None:
+                    played.notes.append(f"cannot send unasked replies: no matching thread for {person.thread!r}")
+                    continue
+                while (text := person.next_unasked()) is not None:
+                    _after(turns.outside_reply(thread, text, sender=person.name), script, answers, played)
     finally:
         for thread in script.threads_written:
             person = script.person(thread)
-            if person is not None and person.asked == 0:
+            if person is not None and person.asked == 0 and person.wrote_unasked == 0:
                 played.notes.append(f"the agent wrote on {thread} without waiting for a reply there, so its "
                                     "scripted stranger did not answer (right for a notice; for a question, end the "
                                     "turn with Reply(waiting_for=thread_id))")

@@ -87,6 +87,10 @@ print(json.dumps(replies))
 
     def test_kill_after_last_write_on_every_task_then_resume_without_repeating_calls(self):
         for path in sorted((ROOT / "tasks").rglob("*.yaml")):
+            # Launch tasks have their own fixtures and need not follow the M2
+            # crash matrix's assumptions about writes and scripted replies.
+            if "launch" in path.parts:
+                continue
             with self.subTest(task=path.name):
                 task = tasks.load(path)
                 # Approval-gated writes have their own concurrent/restart recovery

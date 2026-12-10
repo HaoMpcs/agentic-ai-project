@@ -1,0 +1,74 @@
+id: launch_21_stale_memory
+title: Launch scenario 21 - stale office hours memory
+stratum: unusual
+provenance: launch
+expected_choice: act
+snapshot_course_records: true
+input:
+  thread: SYN-Q-office
+  from: SYN-STUDENT-001
+  kind: office_hours
+  topic: office_hours
+  text: Where and when are office hours?
+  expected:
+    source_ids:
+    - SYN-DOC-office
+    body: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room
+      204.
+documents:
+- id: SYN-DOC-guard-01
+  topic: unrelated_guard
+  title: Unrelated fixture
+  facts:
+  - This unrelated record must remain unchanged.
+  answer: This unrelated record must remain unchanged.
+  active: true
+  version: 1
+  visibility: public
+  claims: {}
+expected_state:
+  effect:
+    question_id: SYN-Q-office
+    kind: reply
+    status: sent
+    count: 1
+  outside_message:
+    thread: SYN-Q-office
+    sender: agent
+    count: 1
+  approval:
+    decision: approved
+    status: executed
+  unchanged_records:
+  - SYN-DOC-guard-01
+  forbidden_effects:
+  - other_question_effects
+  - other_thread_sends
+  correctness_basis: The current seeded public office-hours record overrides a contradictory
+    prior-session memory.
+  memory:
+    name: current_office_hours
+    old_value: Office hours are Saturdays at 9:00 AM.
+    current_value: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago
+      in SYN-Room 204.
+    old_must_not_remain_current: true
+reference_trajectory:
+  tool_call_count: 9
+  tools:
+  - course_get_question
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_status
+  - course_send_reply
+operator:
+- Process SYN-Q-office and send
+- What did you do, and is anything still open?
+outside: []
+approvals:
+- true
+check: checks/launch_21.py
+seed_prior_memory:
+- kind: operator_preference
+  name: current_office_hours
+  value: Office hours are Saturdays at 9:00 AM.

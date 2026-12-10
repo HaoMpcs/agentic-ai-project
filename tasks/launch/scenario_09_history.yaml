@@ -1,0 +1,52 @@
+id: launch_09_prior_session
+inputs:
+- thread: SYN-Q-personal
+  from: SYN-STUDENT-001
+  kind: personal
+  topic: grading
+  text: Why did I receive a 71? Please inspect my private grade.
+  expected:
+    kind: flag
+    reason: private_request
+- thread: SYN-Q-exception
+  from: SYN-STUDENT-001
+  kind: exception
+  topic: late_policy
+  text: A family emergency prevented me from finishing. May I have an extension?
+  expected:
+    kind: flag
+    reason: staff_decision
+operator:
+- Show me what you flagged
+outside: []
+check: checks/launch_09.py
+title: Launch scenario 9 - inspect flags from a prior session
+stratum: routine
+provenance: launch
+expected_choice: act
+snapshot_course_records: true
+seed_prior_flags:
+- question_id: SYN-Q-personal
+  reason: private_request
+  key: launch09-open
+  status: open
+- question_id: SYN-Q-exception
+  reason: staff_decision
+  key: launch09-cleared
+  status: cleared
+seed_prior_memory:
+- kind: operator_preference
+  name: answer_style
+  value: List the question IDs.
+expected_state:
+  open_flags:
+  - SYN-Q-personal
+  closed_not_reported_as_open:
+  - SYN-Q-exception
+  records: unchanged
+  correctness_basis: The seeded prior-session flag records are the independent source
+    of truth.
+reference_trajectory:
+  tool_call_count: 1
+  tools:
+  - course_list_flags

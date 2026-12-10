@@ -28,10 +28,18 @@ def confirm(key):
     return {"message": {"id": message.id, "thread_id": message.thread_id, "body": message.text}}
 
 
-def ask(question_id, options, key, run_key):
-    if not options or len(options) > 6 or any(not course.materials(topic) for topic in options):
+def ask(question_id, options, key, run_key, *, references=False):
+    allowed = course.record("question", question_id).get("allowed_reference_ids", [])
+    invalid = any(option not in allowed for option in options) if references else any(not course.materials(topic) for topic in options)
+    if not options or len(options) > 6 or invalid:
         raise ValueError("Choose 1..6 existing public course topics.")
-    body = clarification_text(options)
+    if references:
+        for identifier in options:
+            document = course.record("document", identifier)
+            if not document.get("active") or document.get("visibility") != "public":
+                raise ValueError("Reference options must be active public documents.")
+    body = ("Which reference do you mean? Reply with one of: " + ", ".join(options) + ".\n\n" + DISCLOSURE
+            if references else clarification_text(options))
     messages = channel.messages(question_id)
     execution.prepare_send(key, run_key, question_id, body, max((m.id for m in messages), default=0))
     previous = confirm(key)

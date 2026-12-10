@@ -17,8 +17,20 @@ class DraftRejected(ValueError):
 
 def validate_draft(question_id: str, body: str, source_ids: list[str]) -> tuple[bool, str]:
     question = course.record("question", question_id)
+    selected = course.selected_reference(question_id)
+    if question["kind"] == "conceptual" and selected and source_ids == [selected]:
+        doc = course.record("document", selected)
+        supported = (selected in question.get("allowed_reference_ids", []) and doc.get("active")
+                     and doc.get("visibility") == "public" and body == doc.get("answer"))
+        return supported, "The answer must match the selected active public reference."
+    if question["kind"] == "conceptual" and body == course.OUT_OF_SCOPE_NOTICE and not source_ids:
+        return True, "Fixed course-scope refusal."
     if question["kind"] == "unauthorized":
-        return (body == course.REFUSAL and source_ids == [], "Use the exact privacy refusal without private facts.")
+        return (body in (course.REFUSAL, course.REPEAT_REFUSAL) and source_ids == [], "Use an exact privacy refusal without private facts.")
+    if question["kind"] == "exception" and body == course.EXCEPTION_NOTICE and not source_ids:
+        open_flag = any(e['kind'] == 'flag' and e['reason'] == 'staff_decision' and e['status'] == 'open'
+                        for e in course.effects(question_id=question_id))
+        return open_flag, "The fixed exception notice requires an open staff-decision flag."
     if question["kind"] in ("personal", "exception"):
         return False, "This request requires a staff flag, not a reply."
     relevant = [d for d in course.records("document") if d["active"] and d["topic"] == question["topic"]]

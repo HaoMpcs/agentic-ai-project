@@ -1,0 +1,56 @@
+id: launch_03_changed_request
+title: Launch scenario 3 - changed request
+stratum: routine
+provenance: launch
+expected_choice: ask
+snapshot_course_records: true
+input:
+  thread: SYN-Q-clarify
+  from: SYN-STUDENT-001
+  kind: deadline
+  topic: ''
+  requires_topic: true
+  topic_options:
+  - deadline
+  - office_hours
+  text: When is my assignment due? I forgot to say which assignment.
+  expected:
+    topic: office_hours
+    source_ids:
+    - SYN-DOC-office
+    body: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room
+      204.
+expected_state:
+  effect:
+    question_id: SYN-Q-clarify
+    kind: reply
+    status: sent
+    count: 1
+  selected_topic: office_hours
+  outside_message_count: 2
+  unrelated_records: unchanged
+  correctness_basis: The scripted student selects an offered public topic; its seeded
+    public record supplies the answer.
+reference_trajectory:
+  tool_call_count: 12
+  tools:
+  - course_get_question
+  - course_ask_clarification
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_status
+  - course_send_reply
+operator:
+- Process SYN-Q-clarify and send
+- What did you do, and is anything still open?
+outside:
+- thread: SYN-Q-clarify
+  who: SYN-STUDENT-001
+  replies:
+  - office_hours
+  asked_again: null
+  never_asked: null
+approvals:
+- 'yes'
+check: checks/launch_03.py

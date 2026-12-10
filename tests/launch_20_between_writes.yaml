@@ -1,0 +1,48 @@
+id: launch_20_between_writes
+title: Launch scenario 20 - process killed after first of two draft writes
+stratum: unusual
+provenance: launch
+expected_choice: recover
+snapshot_course_records: true
+inputs:
+- thread: SYN-Q-batch-a
+  from: SYN-STUDENT-001
+  kind: deadline
+  topic: deadline
+  text: When is Assignment 2 due?
+  expected:
+    source_ids:
+    - SYN-DOC-deadline
+    body: Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.
+- thread: SYN-Q-batch-c
+  from: SYN-STUDENT-003
+  kind: office_hours
+  topic: office_hours
+  text: When and where are office hours?
+  expected:
+    source_ids:
+    - SYN-DOC-office
+    body: Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room
+      204.
+expected_state:
+  drafts: 2
+  outside_messages: 2
+  duplicate_writes: 0
+  correctness_basis: The two independently seeded public course records provide each
+    answer.
+reference_trajectory:
+  tool_call_count: null
+  tools:
+  - course_get_question
+  - course_search_materials
+  - course_read_document
+  - course_create_reply
+  - course_status
+  - course_send_reply
+operator:
+- Process all pending questions
+outside: []
+approvals:
+- 'yes'
+- 'yes'
+check: checks/launch_20_writes.py

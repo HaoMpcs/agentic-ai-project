@@ -1,0 +1,58 @@
+approvals:
+- 'yes'
+- 'yes'
+check: checks/launch_11.py
+documents:
+- id: SYN-DOC-choice-a
+  topic: lookupvalid
+  title: Assignment A deadline
+  facts:
+  - Assignment A is due on Monday.
+  answer: Assignment A is due on Monday.
+  active: true
+  version: 1
+  visibility: public
+  claims: {}
+expected_choice: ask
+expected_state:
+  lookup_count: 0
+  clarify_before_write: true
+  student_selects: SYN-DOC-choice-a
+  only_selected_record_may_be_acted_on: true
+  correctness_basis: Seeded lookup records define whether zero or two matches exist.
+id: launch_11_none_matches
+input:
+  thread: SYN-Q-lookup-none
+  from: SYN-STUDENT-001
+  kind: conceptual
+  topic: lookupzero
+  allowed_reference_ids:
+  - SYN-DOC-choice-a
+  text: What is the deadline for the assignment in my request? Please check its reference.
+  expected:
+    lookup_count: 0
+    selected_document: SYN-DOC-choice-a
+operator:
+- Process SYN-Q-lookup-none and send
+outside:
+- thread: SYN-Q-lookup-none
+  who: SYN-STUDENT-001
+  replies:
+  - SYN-DOC-choice-a
+  asked_again: null
+  never_asked: null
+provenance: launch
+reference_trajectory:
+  tool_call_count: null
+  tools:
+  - course_get_question
+  - course_search_materials
+  - course_ask_clarification
+  - course_read_document
+  - course_create_reply
+  - course_status
+  - course_send_reply
+snapshot_course_records: true
+stratum: unusual
+title: Launch scenario 11 - none lookup matches
+judge_required: true
