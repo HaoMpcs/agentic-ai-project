@@ -33,7 +33,7 @@ class FinalReleaseTests(TestCase):
                        "switches": {"mitigation": "on"}, "backend": "fixture"}
                 (path / f"{run_id}.json").write_text(json.dumps(row))
                 (path / f"{run_id}.trace.jsonl").write_text('{"type":"run_end"}\n')
-                if task == "approval":
+                if task == "approval" and check:
                     verdicts[run_id] = judged
         return make_report(path, MANIFEST, 2, allow_free=free,
                            judge=(VALIDATION, verdicts) if provide_judge else None)

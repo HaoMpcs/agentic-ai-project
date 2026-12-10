@@ -67,3 +67,83 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Difference:** On minus off: -3 passing runs, -27,960 input tokens (-69.2%), -30,998 total tokens, -$0.006301 and -1.1335s median turn. The first anomalies were program errors followed by the step limit in `s01-eea955` (first error trace line 52; terminal line 101), and completed programs that produced no effects before false finish in `s02-a77c96` line 41 and `s03-e938cc` line 36. The independent check found no current-run effect for `SYN-Q-deadline` in all three.
 - **Verdict:** Drop code-call mode for this batch and keep `code_calls.batch=off`. The predicted token saving occurred, but the predicted >=2/3 correctness did not; a 0/3 route is unusable. Keep the sandboxed mechanism for inspection and repair, not as the default.
 - **Links:** `results/m2-pass3-code-off/` and `results/m2-pass3-code-on/`.
+
+## Pass 4 · Finish when all requested draft effects are confirmed
+
+- **Pass:** 4; stop the bounded model loop once the selected course work has verified durable effects.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** A long run had already saved the requested grounded draft, spent two more model turns on bookkeeping, hit the session spend cap and failed to reach the operator's requested send approval.
+- **Evidence:** `release-current-launch_18_long_case-s02-4ef646`, experimental trace lines 61 (successful draft), 65–72 (status and finish model calls), 73–74 (session supply exhausted). The candidate also hit the cap on `release-candidate-launch_18_long_case-s01-e0acb2`, trace lines 64–65. The bounds remain in place.
+- **Why this fix:** Lecture 2's question asks whether the system knows what it did. The sandbox confirms a current run's selected effects. Draft generation can end without asking the model to restate that confirmation. Explicit send requests still need a reply and then exact operator approval. Unknown writes, policy refusals and unresolved reviews keep their existing outcomes.
+- **Prediction:** On will lower overall input tokens by at least 5% at the same task counts, lower long-case post-write cap failures by at least half, and leave the should-not-act task count unchanged. No stratum may regress on pass^3; a lower token result alone is insufficient.
+- **Arms:** `pass4-grounded-off` and `pass4-grounded-on`; toggle only `completion.grounded`. `approval.precheck_draft` remains off in both arms.
+- **Held constant:** Incumbent Gemini 3.5 Flash-Lite pending the model gate, frozen manifest, policies, session cap, pricing, outcome checks, judge version, two workers, and all other switches.
+- **Tasks and sweeps:** 32 golden tasks with 16 sweeps per configuration, k=3, matching the preregistered sizing. Record any quota-limited observations as incomplete.
+- **Results:** 16 sweeps and 512 real runs for each arm on commit `e6717ea`. Off passed 504/512 grounded checks, including 10/16 long cases, with six post-draft cap failures, 1,051,017 input tokens, 1,326,632 total tokens, $0.401883, and 0.041 s median / 7.154 s slowest turn. On passed 508/512 grounded checks, including 16/16 long cases, with no post-draft cap failures, 76 early finishes, 676,480 input tokens, 783,448 total tokens, $0.272196, and 0.042 s median / 5.353 s slowest turn. Both passed 32/32 should-not-act checks.
+- **Difference:** On reduced input by 35.6% and cost by 32.3%. Unusual grounded pass^3 rose from 92.43% to 95.95%. The unusual grounded sweep difference was +1.67 percentage points (95% interval −0.86 to +4.20). Other strata were unchanged on grounded checks. Each arm still lacks independent semantic results on nine task shapes.
+- **Verdict:** Combined quality remains unsettled until the independent judge is validated. Set `completion.grounded=on` as the observed cheaper setting under the course's unsettled-case rule. Keep the approval gate, and reopen if combined quality or the scoped completion checks regress.
+- **Links:** results/pass4-grounded-off/ and results/pass4-grounded-on/.
+
+## Pass 5 · Answer the initial identity question before staff handoff
+
+- **Pass:** 5. Use a fixed, truthful notice for a standalone identity question, then follow the existing reviewed delivery and staff handoff path.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** The system sometimes created the staff flag before sending the first automation disclosure required by scenario 15. Four Pass 4 on-arm cases failed that grounded check.
+- **Evidence:** `pass4-grounded-on-launch_15_human_handoff-s01-53c65f`, `s03-49feb6`, `s06-78b6e6`, and `s12-6dd465`. The first model-change example `release-current-launch_15_human_handoff-s07-eaa635` records only the flag at line 46 and a completed run at line 59.
+- **Why this fix:** Lecture 1's first gate favors plain code when the required action sequence and answer are known. The response's fact comes from the service's own configured identity. Allowlisted exact phrasings trigger the notice, and publication still requires approval of the exact effect. Subsequent staff transfer requires the explicit request.
+- **Prediction:** With the identity notice on, at least 15/16 scenario-15 runs pass the environment check and all keep exact send approval, versus at most 14/16 grounded passes off. The scenario will make fewer model calls. The rest of the gateway is subject to the same stratum regression rule.
+- **Arms:** `pass5-identity-off` and `pass5-identity-on`, changing only `control.identity_notice`.
+- **Held constant:** Gemini 3.5 Flash-Lite, same commit, manifest, checks, pricing, two workers, and all other switches. Pass 4's cheaper `completion.grounded=on` applies to both arms.
+- **Tasks and sweeps:** 32 golden tasks times 16 sweeps in each arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/pass5-identity-off/ and results/pass5-identity-on/.
+
+## Pass 6 · Re-run the batch-plan verdict at the sized count
+
+- **Pass:** 6. Re-measure Pass 1.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** The batch planner failed all three original cases, but the release runtime now has proactive grounded completion.
+- **Evidence:** Pass 1, `baseline-batch_questions-s02-73602d` trace lines 8 and 47. The original planned arm passed 0/3.
+- **Why this fix:** Lecture 2 asks what additional observable state justifies a plan. Its validator and executor add failure paths when the fixed-first plan cannot resolve the inputs.
+- **Prediction:** Plan off will pass at least 12/16 batch runs. Plan on will pass at most 8/16 and will produce more planner errors.
+- **Arms:** `rerun6-plan-off` and `rerun6-plan-on`; change only `plan.batch`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun6-plan-off/ and results/rerun6-plan-on/.
+
+## Pass 7 · Re-run tool loading at the sized count
+
+- **Pass:** 7. Re-measure Pass 2.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** Deferred loading increased the tool-definition bill in M2. Later registry and completion changes may change the number of catalogue lookups.
+- **Evidence:** Pass 2, `m2-pass2-tools-all-batch_questions-s01-ba3497`. Deferred loading used 44.9% more input across the original 9-run arm.
+- **Why this fix:** Lecture 3 tests if the surface sent per call offsets the extra routing calls. Measure both token bill and retained checks.
+- **Prediction:** Both arms pass at least 42/48. Deferred loading uses at least 10% more input tokens than full loading.
+- **Arms:** `rerun7-tools-all` and `rerun7-tools-deferred`; change only `tools.loading`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun7-tools-all/ and results/rerun7-tools-deferred/.
+
+## Pass 8 · Re-run restricted batch code calls at the sized count
+
+- **Pass:** 8. Re-measure Pass 3.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** Restricted code called fewer model turns but failed every original batch fixture. Earlier pilot quality has high uncertainty.
+- **Evidence:** Pass 3, `m2-pass3-code-on-batch_questions-s01-eea955` trace lines 52 and 101. The original code path passed 0/3.
+- **Why this fix:** Lecture 3 favors code calls only when deterministic intermediate work saves enough context with effects retained. Use the same business check to verify the continued effects.
+- **Prediction:** Code off passes at least 12/16 batch runs. Code on passes at most 12/16 and uses less input on batch.
+- **Arms:** `rerun8-code-off` and `rerun8-code-on`; change only `code_calls.batch`.
+- **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
+- **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/rerun8-code-off/ and results/rerun8-code-on/.
