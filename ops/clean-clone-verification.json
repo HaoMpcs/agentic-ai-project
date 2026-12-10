@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-12-10T16:36:40.275884+00:00",
+  "commit": "1988b2bea1b66e24fa00aab7c5115d8612360687",
+  "commands": [
+    "make setup",
+    "make app"
+  ],
+  "pages": {
+    "/": 200,
+    "/console": 200,
+    "/queue": 200,
+    "/threads": 200,
+    "/approvals": 200,
+    "/traces": 200
+  },
+  "demo_case": "SYN-Q-deadline",
+  "approval_id": "approval-e9a4875001ae1ef82da8a23c",
+  "release_id": "f007f00d7878d82d76151142d845827cd51494b50dc64e669bfa519e833ba950",
+  "sent_count": 1,
+  "receipt_present": true,
+  "trace": "traces/s-20261210-103639-a658.jsonl",
+  "outside_team_witness": null
+}

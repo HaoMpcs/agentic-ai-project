@@ -1,0 +1,112 @@
+{
+  "run_id": "final-launch-launch_09_prior_session-s04-efb4d0",
+  "arm": "final-launch",
+  "task": "launch_09_prior_session",
+  "task_file": "tasks/launch/scenario_09_history.yaml",
+  "sweep": 4,
+  "started": "2026-12-10T16:36:26.991+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "control.identity_notice": "on",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.precheck_draft": "off",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on",
+    "completion.grounded": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "1988b2bea1b66e24fa00aab7c5115d8612360687",
+  "dirty": false,
+  "finished": "2026-12-10T16:36:27.082+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.025,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.025,
+  "turn_latency_s": [
+    0.025
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "summary_completed"
+  ],
+  "end_reason": "summary_completed",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_09.py",
+    "passed": true,
+    "reason": "Open prior-session flag reported from records without modifying state"
+  },
+  "passed": true,
+  "measures": {
+    "open_flags": 1
+  },
+  "trace": "results/final-launch/final-launch-launch_09_prior_session-s04-efb4d0.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_list_flags",
+      "input": {
+        "status": "open"
+      },
+      "output": "{\"flags\": [{\"action_key\": \"launch09-open\", \"body\": \"\", \"channel_id\": null, \"id\": \"SYN-FLAG-9b1a060d2fe0a015\", \"kind\": \"flag\", \"question_id\": \"SYN-Q-personal\", \"reason\": \"private_request\", \"source_ids\": [], \"stamp\": \"prior-session\", \"status\": \"open\", \"updated_by\": \"prior-session\"}]}",
+      "is_error": false,
+      "latency_s": 0.011,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "operator",
+      "control_run_id": "final-launch-launch_09_prior_session-s04-efb4d0"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-personal: private_request (SYN-FLAG-9b1a060d2fe0a015)",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}

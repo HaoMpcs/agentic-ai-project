@@ -242,7 +242,8 @@ implemented. A course member must hand-label the examples, tuning cases and
 held-out cases, then pin the model and report held-out TPR and TNR. The
 judge has a separate pinned `gemini-3.8-flash` configuration. See the
 [blinded review input](../eval/labels/manual-review.md) for the human-label
-packet. There are no validated judge results yet.
+packet. One December 10 connection request confirmed that the configured
+model served the request. There are no validated judge results yet.
 
 The December 10 Gemini pilot completed 24/24 grounded checks across eight
 fixed cases and three sweeps. Input, output and cached usage sum to 144,025
@@ -292,6 +293,19 @@ fell to zero. All 512 on-arm grounded checks passed. The control arm passed
 15/16 for that case, one more than predicted. These are saved-output
 results for the measured configurations. The pinned judge still needs a
 human-labelled validation set. See [Appendix C](#appendices).
+
+The frozen application at commit `1988b2b` used the incumbent model and the
+measured switch settings. On December 10 it completed all 512 final runs
+across 32 cases and 16 sweeps, with grounded pass@3 and pass^3 of 100%.
+The routine and should-not-act quality bars met their lower interval bounds.
+Nine case shapes in the unusual and adversarial strata account for 144
+saved responses still requiring semantic grading, so the launch-wide and
+those two combined quality bars remain unresolved. All three operating bars
+were met. P99 session wall time was 4.686 seconds, the slowest turn was
+7.363 seconds, and P99 session cost was $0.003931. The 512 runs cost
+$0.229969 at the recorded standard prices and used 664,095 total tokens.
+The [case index](scenarios.md), [measured summary](../eval/thresholds/final-launch-grounded.json)
+and [threshold outcomes](launch.md) preserve the denominator and evidence.
 
 The absence of detected leakage is not a proof that arbitrary unseen inputs
 never leak. Sensitive data suppression is primarily a boundary property to be
@@ -427,6 +441,14 @@ contain. The [drill record](../ops/automated-drill.json) gives the release
 IDs and span. An independent witness and two blind rounds by different
 team members are still needed for the course's observed requirements.
 
+In a separate clean-checkout smoke test, `make setup` and `make app` served
+all six pages with HTTP 200 on commit `1988b2b`. The operator processed one
+synthetic deadline case and approved the exact send in the app. The sandbox
+confirmed a single sent reply with a channel receipt. The
+[smoke record](../ops/clean-clone-verification.json) and its linked console
+trace preserve that observation. It covers one ordinary workflow and the
+shared approval entry point.
+
 A saved trace can be replayed at two levels. The read-only timeline uses
 recorded tool results and terminal events, which avoids spending tokens and
 makes it possible to see whether an approval ever went out. In the long
@@ -447,6 +469,26 @@ The actual storage is local; access follows the host's files and operator
 session. Independent production retention and trace access enforcement
 would require a deployment decision and an explicit control, not simply
 a longer README description.
+
+| Trace line | What the system read or recorded |
+| ---: | --- |
+| 17 | Read selected question `SYN-Q-session`. |
+| 24 | Search `long_session` for public sources. |
+| 31 | Read `SYN-DOC-session-a`. |
+| 43 | Read `SYN-DOC-session-e` after the intervening source reads. |
+| 44 | Registry rejects the malformed argument for source F. |
+| 51 | Corrected call reads `SYN-DOC-session-f`. |
+| 61 | Sandbox confirms one draft with six observed sources and status `pending`. |
+| 68 | A subsequent read asks for the same question's status. |
+| 73 | Usage accounting records the spend-cap event. |
+| 74 | Agent path ends because of the cap. |
+| 82 | Trusted operator follow-up ends separately. |
+| 89 | Grounded check fails because the expected full effect is missing. |
+
+One December 10 measured case from the [saved trace](../results/release-current/release-current-launch_18_long_case-s02-4ef646.trace.jsonl)
+and [recorded replay](../ops/recorded-replay.json). Line 61 is evidence of a
+draft only. The durable state and terminal events explain why approval never
+completed even though the run had an operator follow-up.
 
 ## Appendices
 
