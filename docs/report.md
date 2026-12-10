@@ -2,10 +2,11 @@
 
 **Launch decision: no-go.** The synthetic application has a grounded
 deadline workflow, reviewed outside delivery and durable checkpoint recovery.
-The candidate model missed the preregistered slowest-turn limit. The incumbent
-remains configured. A validated judge,
-the improvement verdicts and independently confirmed team readiness remain
-necessary before deployment. The evidence and reopening conditions are in the
+The candidate model missed the preregistered slowest-turn limit, so the
+incumbent remains configured. Two measured improvements reduced cost while
+retaining the review path. Validated semantic results, complete register
+evidence and independently confirmed team readiness remain necessary before
+deployment. The evidence and reopening conditions are in the
 [launch decision](launch.md). This draft develops the report from evidence
 available on December 10, 2026, America/Chicago.
 
@@ -277,6 +278,21 @@ context, initial disclosure and long-case completion. The
 grounded progress and first observed wrong step for each failed run. A scope
 decision that intentionally blocks an action is not counted as a tool error.
 
+Two launch-week changes were measured on 32 cases for 16 sweeps per arm.
+Stopping once the sandbox confirmed all required effects eliminated six
+post-draft cap failures on the long case and reduced input tokens by 35.6%.
+The overall grounded check increased from 504/512 to 508/512. The unusual
+sweep-score interval included zero, so the quality improvement remains
+unsettled. Grounded completion is on because it was cheaper and retained
+the send-approval boundary. The second pass targeted the exact question
+asking whether the responder is human. Its fixed workflow still creates a
+pending draft and requires exact approval before publishing. The case kept
+all 16 approved sends, compared with 15/16 before, while its 83 model calls
+fell to zero. All 512 on-arm grounded checks passed. The control arm passed
+15/16 for that case, one more than predicted. These are saved-output
+results for the measured configurations. The pinned judge still needs a
+human-labelled validation set. See [Appendix C](#appendices).
+
 The absence of detected leakage is not a proof that arbitrary unseen inputs
 never leak. Sensitive data suppression is primarily a boundary property to be
 tested through representative policy and scope checks. Reliability and
@@ -453,15 +469,31 @@ They can respond on the original thread and ask for the TA.
 
 B. See the [change log](../CHANGES.md).
 
-C. See the [experiment ledger](../experiments/LEDGER.md). The earlier verdicts
-do not yet have full-count final re-runs.
+C. See the [experiment ledger](../experiments/LEDGER.md).
+
+| Pass | Problem and lecture decision | Predicted change | Measured before → after | Setting |
+| --- | --- | --- | --- | --- |
+| [4](../experiments/LEDGER.md#pass-4--finish-when-all-requested-draft-effects-are-confirmed) | Long tasks spent more after the required draft existed. Lecture 2 asks whether the executor can verify work done. | At least 5% less input and half as many post-draft cap failures | Grounded 504/512 → 508/512. Long cases 10/16 → 16/16. Post-draft cap failures 6 → 0. Cost $0.401883 → $0.272196. | `completion.grounded=on` under the cheaper-setting rule while combined quality is unsettled |
+| [5](../experiments/LEDGER.md#pass-5--answer-the-initial-identity-question-before-staff-handoff) | Some identity turns skipped the first disclosure. Lecture 1 favors fixed workflow for the known response and sequence. | At least 15/16 target cases passed on and at most 14/16 off, fewer model calls | Target grounded 15/16 → 16/16. Target model calls 83 → 0. Overall grounded 511/512 → 512/512 and cost $0.265987 → $0.229579. | `control.identity_notice=on` under the cheaper-setting rule while combined quality is unsettled |
+| [6](../experiments/LEDGER.md#pass-6--re-run-the-batch-plan-verdict-at-the-sized-count) | Pass 1 re-run. Lecture 2's validation cost still exceeded the benefit of a batch plan. | At least 12/16 batch successes off, at most 8/16 on | Off 48/48, on 32/48. Planned batch 0/16. Off cost $0.124832, on $0.156673. | `plan.batch=off` confirmed |
+| [7](../experiments/LEDGER.md#pass-7--re-run-tool-loading-at-the-sized-count) | Pass 2 re-run. Lecture 3's tool surface test includes the extra catalogue turns. | Both ≥42/48, deferred at least 10% more input | Full 48/48, deferred 47/48. Deferred used 85.5% more input. Full cost $0.123088, deferred $0.208940. | `tools.loading=all` confirmed |
+| [8](../experiments/LEDGER.md#pass-8--re-run-restricted-batch-code-calls-at-the-sized-count) | Pass 3 re-run. Lecture 3's intermediate-context savings must retain business effects. | At least 12/16 batch successes off, at most 12/16 on, lower batch input on | Off 48/48, on 32/48. Code batch 0/16. Batch input rose from 119,706 to 167,643. Off cost $0.126489, on $0.190938. | `code_calls.batch=off` confirmed. The earlier token savings did not recur. |
+
+![Accuracy versus mean paid cost for the six historical re-run arms](final-accuracy-cost.png)
+
+December 10, 2026, 48 runs per arm. Green indicates at least 14/16 grounded
+checks on each of the three fixtures. The three control arms repeat the same
+settings; their cost differences are measurement variation. The control
+configuration retained 100% grounded pass^3 at lower measured cost than the
+alternatives. Recompute the table with
+`python -m experiments.analysis.final_frontier results`.
 
 D. See the [draft risk register](risk-register.md) and the
 [scenario inventory](scenarios.md). Independent review, the complete threat
 inventory and utility measurements remain open.
 
-E. See the milestone decision tables. The final additions are the
-content-free operational span boundary and hardening of the retained
-presentation preferences. Complete this appendix after the formal passes.
+E. See the [launch-week decision table](../decisions/final.md) and the
+milestone decisions it builds on. The ledger records the measured switch
+verdicts and the grounds for reopening them.
 
 AI assistance: Codex prepared the implementation and this working draft; team verification, direct human observations and final measurements remain to be added.

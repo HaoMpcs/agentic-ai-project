@@ -3,8 +3,11 @@
 This module does not label, call a model, or claim a judge has been validated.
 """
 from __future__ import annotations
+
+import argparse
 import hashlib
 import json
+from pathlib import Path
 
 
 def judge_version(*, model: str, settings: dict, prompt: str, rubric: str) -> str:
@@ -56,3 +59,26 @@ def held_out_metrics(labels: list[dict], verdicts: list[dict]) -> dict:
     tnr = sum(not predicted[k] for k in negatives) / len(negatives)
     return {'held_out_n': len(expected), 'human_passes': len(positives), 'human_fails': len(negatives),
             'tpr': tpr, 'tnr': tnr, 'near_coin': abs(tpr + tnr - 1) <= 0.1 + 1e-12}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Check held-out agreement before grading a release arm.")
+    parser.add_argument("labels", type=Path)
+    parser.add_argument("verdicts", type=Path)
+    args = parser.parse_args()
+    labels = json.loads(args.labels.read_text())
+    rows = [json.loads(line) for line in args.verdicts.read_text().splitlines() if line]
+    held = {row["id"]: row["run_id"] for row in labels if row["split"] == "held_out"}
+    versions = {(row["judge_version"], row["model"]) for row in rows}
+    if len(versions) != 1 or any(row["verdict"] not in ("pass", "fail") or held.get(row["id"]) != row["run_id"]
+                                for row in rows):
+        parser.error("Held-out results must use one pinned judge version and match the human-labelled runs.")
+    data = held_out_metrics(labels, [dict(id=row["id"], judge_pass=row["verdict"] == "pass") for row in rows])
+    version, model = next(iter(versions))
+    print(json.dumps(data | {"version": version, "model": model}, indent=2))
+    if data["tpr"] + data["tnr"] <= 1.1:
+        raise SystemExit("Judge discrimination is below the acceptance rule.")
+
+
+if __name__ == "__main__":
+    main()

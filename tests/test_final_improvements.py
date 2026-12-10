@@ -10,7 +10,8 @@ class FinalImprovementTests(ScratchTest):
     def test_grounded_completion_avoids_final_model_turn_after_write(self):
         task = "tasks/launch/scenario_07_steps.yaml"
         backend = "tests.launch_fakes:DistinctBatchAgent"
-        baseline = self.run_task(task, "baseline", backend=backend)
+        baseline = self.run_task(task, "baseline", backend=backend,
+                                 overrides=["completion.grounded=off"])
         shorter = self.run_task(task, "early-finish", backend=backend,
                                 overrides=["completion.grounded=on"])
         self.assertTrue(baseline["passed"], baseline["check"])

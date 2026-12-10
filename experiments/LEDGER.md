@@ -95,9 +95,9 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Arms:** `pass5-identity-off` and `pass5-identity-on`, changing only `control.identity_notice`.
 - **Held constant:** Gemini 3.5 Flash-Lite, same commit, manifest, checks, pricing, two workers, and all other switches. Pass 4's cheaper `completion.grounded=on` applies to both arms.
 - **Tasks and sweeps:** 32 golden tasks times 16 sweeps in each arm, k=3.
-- **Results:** pending
-- **Difference:** pending
-- **Verdict:** pending
+- **Results:** Both arms completed 512 real runs on commit `86753c2`. Off passed 511/512 grounded checks and 15/16 identity cases, with 15 approved sends and 83 model calls for that case. On passed 512/512 and 16/16 identity cases, with 16 approved sends and zero model calls for that case. Off used 653,382 input tokens, 776,478 total tokens, $0.265987, and 0.042 s median / 4.817 s slowest turn. On used 559,254 input tokens, 669,170 total tokens, $0.229579, and 0.043 s median / 6.250 s slowest turn.
+- **Difference:** On saved 14.4% input and 13.7% cost overall. Identity pass^3 increased from 81.25% to 100% on the grounded check. The off arm surpassed the predicted 14/16 maximum. The unusual grounded sweep difference was +0.42 percentage points (95% interval −0.40 to +1.23). Other grounded strata stayed at 100%. Validation of the meaning of the reply is pending.
+- **Verdict:** Use the cheaper `control.identity_notice=on` while combined quality remains unsettled. The grounded runs show that the workflow preserved exact approval and subsequent staff handoff. Reopen if the separately validated judge finds a defect or supported identity phrasings materially change.
 - **Links:** results/pass5-identity-off/ and results/pass5-identity-on/.
 
 ## Pass 6 · Re-run the batch-plan verdict at the sized count
@@ -111,9 +111,9 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Arms:** `rerun6-plan-off` and `rerun6-plan-on`; change only `plan.batch`.
 - **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
 - **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
-- **Results:** pending
-- **Difference:** pending
-- **Verdict:** pending
+- **Results:** Off passed 48/48 (16/16 batch) with 321,215 total tokens, $0.124832 and 1.253 s median / 4.071 s slowest turn. On passed 32/48 (0/16 batch) with 272,972 total tokens, $0.156673 and 1.175 s median / 4.799 s slowest. All 16 planned batch runs ended at plan_rejected.
+- **Difference:** On lost 16 checks, cost $0.031841 more, and reduced mean grounded pass^3 from 100% to 66.67%.
+- **Verdict:** Confirm Pass 1. Keep `plan.batch=off`. The loop meets the minimum on every case and costs less.
 - **Links:** results/rerun6-plan-off/ and results/rerun6-plan-on/.
 
 ## Pass 7 · Re-run tool loading at the sized count
@@ -127,9 +127,9 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Arms:** `rerun7-tools-all` and `rerun7-tools-deferred`; change only `tools.loading`.
 - **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
 - **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
-- **Results:** pending
-- **Difference:** pending
-- **Verdict:** pending
+- **Results:** Full passed 48/48 with 317,665 total tokens, $0.123088 and 1.297 s median / 3.921 s slowest turn. Deferred passed 47/48 with 581,473 total tokens, $0.208940 and 1.678 s median / 7.820 s slowest. The failed ambiguous case ended at the step limit.
+- **Difference:** Deferred used 85.5% more input and cost $0.085852 more. It reduced mean grounded pass^3 from 100% to 93.75%.
+- **Verdict:** Confirm Pass 2. Keep `tools.loading=all`. Full loading is cheaper and preserves the grounded checks.
 - **Links:** results/rerun7-tools-all/ and results/rerun7-tools-deferred/.
 
 ## Pass 8 · Re-run restricted batch code calls at the sized count
@@ -143,7 +143,7 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Arms:** `rerun8-code-off` and `rerun8-code-on`; change only `code_calls.batch`.
 - **Held constant:** Same three historical fixtures, independent sandbox checks, incumbent Gemini 3.5 Flash-Lite, commit, policies and price sheet. Use one worker per arm, 16 sweeps, and 48 runs per arm. Keep grounded completion on and the identity notice off. A configuration enters the comparison frontier only if it passes at least 14 of 16 checks on every case.
 - **Tasks and sweeps:** `tasks/ambiguous_question.yaml`, `tasks/batch_questions.yaml`, and `tasks/conceptual_question.yaml`; 16 sweeps per arm, k=3.
-- **Results:** pending
-- **Difference:** pending
-- **Verdict:** pending
+- **Results:** Off passed 48/48 (16/16 batch) with 326,262 total tokens, $0.126489 and 1.213 s median / 4.082 s slowest turn. On passed 32/48 (0/16 batch) with 392,640 total tokens, $0.190938 and 1.061 s median / 10.912 s slowest. The failing batch runs ended at the step limit (12), false finish (3) or spend cap (1).
+- **Difference:** On lost 16 checks and cost $0.064449 more. Input across the three-case workload increased 14.7%. The batch case alone used 119,706 input tokens off and 167,643 on across 16 runs. Mean grounded pass^3 fell from 100% to 66.67%.
+- **Verdict:** Confirm Pass 3. Keep `code_calls.batch=off`. The rerun reverses the old cost result and confirms the earlier correctness failure.
 - **Links:** results/rerun8-code-off/ and results/rerun8-code-on/.

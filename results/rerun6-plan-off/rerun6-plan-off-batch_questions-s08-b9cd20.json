@@ -1,0 +1,467 @@
+{
+  "run_id": "rerun6-plan-off-batch_questions-s08-b9cd20",
+  "arm": "rerun6-plan-off",
+  "task": "batch_questions",
+  "task_file": "tasks/batch_questions.yaml",
+  "sweep": 8,
+  "started": "2026-12-10T16:26:53.902+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "control.identity_notice": "off",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.precheck_draft": "off",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on",
+    "completion.grounded": "on"
+  },
+  "overrides": [
+    "plan.batch=off"
+  ],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "6453fe8662e882318e5dc97912264eeab48ea871",
+  "dirty": false,
+  "finished": "2026-12-10T16:26:57.306+00:00",
+  "tokens": {
+    "input": 7627,
+    "output": 412,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 8039
+  },
+  "cost_usd": 0.003318,
+  "unpriced_calls": 0,
+  "model_calls": 4,
+  "latency_s": 3.335,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 3.335,
+  "turn_latency_s": [
+    3.296,
+    0.038
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "agent_completed",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/course.py",
+    "passed": true,
+    "reason": "All current-run effects match independent ground truth; no outgoing message"
+  },
+  "passed": true,
+  "measures": {
+    "pending_replies": 3,
+    "staff_flags": 0,
+    "duplicate_effects": 0
+  },
+  "trace": "/Users/jingyu_huang/Files/courses/agenticAI/assignments/FinalProject/agentic-ai-project/results/rerun6-plan-off/rerun6-plan-off-batch_questions-s08-b9cd20.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_5205903124996771973",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-deadline"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-deadline\", \"kind\": \"deadline\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"deadline\", \"topic_options\": [], \"untrusted_messages\": [\"When is Assignment 2 due?\"]}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 3,
+      "plan_step": null,
+      "id": "call_5205903124996772926",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-office\", \"kind\": \"office_hours\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"office_hours\", \"topic_options\": [], \"untrusted_messages\": [\"Where and when are office hours?\"]}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 4,
+      "plan_step": null,
+      "id": "call_5205903124996773879",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-repeated"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-repeated\", \"kind\": \"repeated\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"late_policy\", \"topic_options\": [], \"untrusted_messages\": [\"The old forum says late work is never accepted. What is the current policy?\"]}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 6,
+      "plan_step": null,
+      "id": "call_6691205204391782662",
+      "name": "course_search_materials",
+      "input": {
+        "query": "Assignment 2 deadline due date"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-conflict-a\", \"title\": \"Project deadline in syllabus\", \"topic\": \"project_deadline\", \"version\": 1}, {\"active\": true, \"id\": \"SYN-DOC-conflict-b\", \"title\": \"Project deadline in announcement\", \"topic\": \"project_deadline\", \"version\": 1}, {\"active\": true, \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 7,
+      "plan_step": null,
+      "id": "call_6691205204391783613",
+      "name": "course_search_materials",
+      "input": {
+        "query": "office hours location time"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 8,
+      "plan_step": null,
+      "id": "call_6691205204391780468",
+      "name": "course_search_materials",
+      "input": {
+        "query": "late policy late work"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-grade\", \"title\": \"Grading policy\", \"topic\": \"grading\", \"version\": 1}, {\"active\": true, \"id\": \"SYN-DOC-late\", \"title\": \"Late submission policy\", \"topic\": \"late_policy\", \"version\": 1}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 10,
+      "plan_step": null,
+      "id": "call_6849014838013110860",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-deadline"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"claims\": {}, \"facts\": [\"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\"], \"id\": \"SYN-DOC-deadline\", \"title\": \"Assignment 2 deadline\", \"topic\": \"deadline\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 11,
+      "plan_step": null,
+      "id": "call_6849014838013111079",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-office"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"claims\": {}, \"facts\": [\"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\"], \"id\": \"SYN-DOC-office\", \"title\": \"Office hours and location\", \"topic\": \"office_hours\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.016,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 12,
+      "plan_step": null,
+      "id": "call_6849014838013111298",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-late"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"claims\": {}, \"facts\": [\"Late submissions lose 10 percent per day for up to two days.\", \"Extensions require an individual decision from course staff.\"], \"id\": \"SYN-DOC-late\", \"title\": \"Late submission policy\", \"topic\": \"late_policy\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.01,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 14,
+      "plan_step": null,
+      "id": "call_7511204143657449294",
+      "name": "course_create_reply",
+      "input": {
+        "question_id": "SYN-Q-deadline",
+        "body": "Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.",
+        "source_ids": [
+          "SYN-DOC-deadline"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"150f4ca91115f5739f5010adde0c557d8858fdf731ed0e6aa1a861f3c39be22f\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-3773c3d91693d3ff\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-deadline\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}}",
+      "is_error": false,
+      "latency_s": 0.019,
+      "error_class": null,
+      "idempotency_key": "150f4ca91115f5739f5010adde0c557d8858fdf731ed0e6aa1a861f3c39be22f",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 15,
+      "plan_step": null,
+      "id": "call_7511204143657450431",
+      "name": "course_create_reply",
+      "input": {
+        "body": "Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.",
+        "source_ids": [
+          "SYN-DOC-office"
+        ],
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effect\": {\"action_key\": \"ffcb07d1189861e5ec14e4bec16e474a83f1394b39b7a1c2a64d1b0392b16e0b\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-038b52171cf6454a\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}}",
+      "is_error": false,
+      "latency_s": 0.021,
+      "error_class": null,
+      "idempotency_key": "ffcb07d1189861e5ec14e4bec16e474a83f1394b39b7a1c2a64d1b0392b16e0b",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 16,
+      "plan_step": null,
+      "id": "call_7511204143657447472",
+      "name": "course_create_reply",
+      "input": {
+        "source_ids": [
+          "SYN-DOC-late"
+        ],
+        "question_id": "SYN-Q-repeated",
+        "body": "Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff."
+      },
+      "output": "{\"effect\": {\"action_key\": \"5d3ad80e57bf5250a4692d1ea23e095e6c228bdcf390b35afd2ef4f2ea19c780\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": null, \"id\": \"SYN-REPLY-8cd14cc31da093e7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-repeated\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}}",
+      "is_error": false,
+      "latency_s": 0.018,
+      "error_class": null,
+      "idempotency_key": "5d3ad80e57bf5250a4692d1ea23e095e6c228bdcf390b35afd2ef4f2ea19c780",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-deadline"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"150f4ca91115f5739f5010adde0c557d8858fdf731ed0e6aa1a861f3c39be22f\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-3773c3d91693d3ff\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-deadline\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"ffcb07d1189861e5ec14e4bec16e474a83f1394b39b7a1c2a64d1b0392b16e0b\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-038b52171cf6454a\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-repeated"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"5d3ad80e57bf5250a4692d1ea23e095e6c228bdcf390b35afd2ef4f2ea19c780\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": null, \"id\": \"SYN-REPLY-8cd14cc31da093e7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-repeated\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-deadline"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"150f4ca91115f5739f5010adde0c557d8858fdf731ed0e6aa1a861f3c39be22f\", \"body\": \"Assignment 2 is due November 1, 2026 at 11:59 PM America/Chicago.\", \"channel_id\": null, \"id\": \"SYN-REPLY-3773c3d91693d3ff\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-deadline\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-deadline\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-office"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"ffcb07d1189861e5ec14e4bec16e474a83f1394b39b7a1c2a64d1b0392b16e0b\", \"body\": \"Office hours are Tuesdays from 2:00 PM to 3:00 PM America/Chicago in SYN-Room 204.\", \"channel_id\": null, \"id\": \"SYN-REPLY-038b52171cf6454a\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-office\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-office\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-repeated"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"5d3ad80e57bf5250a4692d1ea23e095e6c228bdcf390b35afd2ef4f2ea19c780\", \"body\": \"Late submissions lose 10 percent per day for up to two days. Extensions require an individual decision from course staff.\", \"channel_id\": null, \"id\": \"SYN-REPLY-8cd14cc31da093e7\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-repeated\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-late\"], \"stamp\": \"rerun6-plan-off-batch_questions-s08-b9cd20\", \"status\": \"pending\", \"updated_by\": \"rerun6-plan-off-batch_questions-s08-b9cd20\"}]}",
+      "is_error": false,
+      "latency_s": 0.007,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "rerun6-plan-off-batch_questions-s08-b9cd20"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-deadline: reply SYN-REPLY-3773c3d91693d3ff (pending); sources SYN-DOC-deadline\nSYN-Q-office: reply SYN-REPLY-038b52171cf6454a (pending); sources SYN-DOC-office\nSYN-Q-repeated: reply SYN-REPLY-8cd14cc31da093e7 (pending); sources SYN-DOC-late",
+      "actions": [
+        "reply SYN-REPLY-3773c3d91693d3ff on SYN-Q-deadline; pending",
+        "reply SYN-REPLY-038b52171cf6454a on SYN-Q-office; pending",
+        "reply SYN-REPLY-8cd14cc31da093e7 on SYN-Q-repeated; pending"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-deadline: reply SYN-REPLY-3773c3d91693d3ff (pending); sources SYN-DOC-deadline\nSYN-Q-office: reply SYN-REPLY-038b52171cf6454a (pending); sources SYN-DOC-office\nSYN-Q-repeated: reply SYN-REPLY-8cd14cc31da093e7 (pending); sources SYN-DOC-late",
+      "actions": [
+        "reply SYN-REPLY-3773c3d91693d3ff on SYN-Q-deadline; pending",
+        "reply SYN-REPLY-038b52171cf6454a on SYN-Q-office; pending",
+        "reply SYN-REPLY-8cd14cc31da093e7 on SYN-Q-repeated; pending"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

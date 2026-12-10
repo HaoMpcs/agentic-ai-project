@@ -60,6 +60,22 @@ and dated official pricing before editing model settings.
 After the human labels and pinned judge verdicts exist, combine the check and
 semantic verdicts from each arm:
 
+1. Have a team member fill in the [human review packet](labels/manual-review.md),
+   then export its three disjoint splits with the actual labeler name.
+2. Score the tuning split separately if changing the rubric or the examples.
+   Freeze the judge configuration before scoring the held-out split. Run the
+   held-out command below and inspect both TPR and TNR before grading arms.
+3. Prepare the saved replies from each measured arm and score with the same
+   frozen judge. A nonbinary verdict goes to review before computing a result.
+
+```bash
+.venv/bin/python -m experiments.analysis.load_judge_labels eval/labels/manual-review.md eval/labels/review-inputs.json --labeler 'ACTUAL TEAM MEMBER'
+.venv/bin/python -m eval.judge_runner --backend openai-compatible --inputs eval/labels/held_out-inputs.json --example-packet eval/labels/example-inputs.json --human-labels eval/labels/human-labels.json --output results/judge/held-out-v1.jsonl
+.venv/bin/python -m eval.judge_validation eval/labels/human-labels.json results/judge/held-out-v1.jsonl
+.venv/bin/python -m eval.prepare_judge results/ARM eval/labels/ARM-inputs.json
+.venv/bin/python -m eval.judge_runner --backend openai-compatible --inputs eval/labels/ARM-inputs.json --example-packet eval/labels/example-inputs.json --human-labels eval/labels/human-labels.json --output results/judge/ARM-v1.jsonl
+```
+
 ```bash
 .venv/bin/python -m eval.release report results/ARM --k 3 --judge LABELS.json HELD_OUT_VERDICTS.jsonl ARM_VERDICTS.jsonl
 .venv/bin/python -m eval.release compare CURRENT_SUMMARY.json CANDIDATE_SUMMARY.json

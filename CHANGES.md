@@ -16,6 +16,11 @@ Owner: Jingyu Huang (CNetID: jyhuang28).
   Added case-level results, first-failure trace review and a timed local
   kill-and-rollback rehearsal. Human label validation, witnessed drills and
   the team video remain pending. No new Assignment 7–9 code was imported.
+- Measured and enabled completion after the scoped durable effects exist and
+  a reviewed automation disclosure for exact identity requests. Preserved
+  exact send approval. Restated the historical switch verdicts after sized
+  re-runs on the incumbent model. Kept draft prechecking as an off setting
+  for the observed candidate issue without making a measured utility claim.
 
 # Final Part 1 — work in progress
 

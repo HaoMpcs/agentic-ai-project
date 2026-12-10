@@ -14,7 +14,7 @@ readiness. No final release has been tagged.
 | Judge | Saved-output rubric and pinned version are ready. Nine case shapes need independent semantic grades. [Human review packet](../eval/labels/manual-review.md) | A team member labels the split by hand, held-out TPR and TNR clear the discrimination rule, and the pinned judge grades saved outputs. |
 | Security | Course-record scope, exact approval and preference provenance have defensive tests. [Risk register](risk-register.md) | Owners review the register and demonstrate each stated control with scoped evidence. |
 | Operations | Automated local rollback and kill-switch rehearsal kept the first draft and blocked later effects. Recorded replay identifies a real cap failure. [Readiness review](../ops/readiness.md) | A person outside the team confirms the timed drill, and the team runs two blind rounds with dates, evidence and postmortems. |
-| Improvement loop | The long-case completion problem and missing initial identity disclosure are documented from real runs. [First failures](evaluation-first-failures.md) | Complete sized passes and historical re-runs, apply verdicts, then run the frozen final configuration. |
+| Improvement loop | Two new 512-run-per-arm comparisons favored grounded early completion and a reviewed identity workflow on cost. Three 48-run-per-arm historical re-runs confirmed the milestone switches. [Ledger](../experiments/LEDGER.md) | Run the frozen final configuration and grade its saved semantic outcomes. |
 
 The release compares fixed sandbox tasks. It can detect failures on those
 tasks and cannot estimate risk under arbitrary outside traffic. The report

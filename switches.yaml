@@ -10,7 +10,7 @@ control:
   ambiguous: {setting: agent, values: [workflow, agent]}
   batch: {setting: agent, values: [workflow, agent]}
   identity_notice:
-    setting: "off"
+    setting: "on"
     values: ["off", "on"]
     added: 2026-12-10
     about: Draft a fixed, reviewed identity answer for a standalone question.
