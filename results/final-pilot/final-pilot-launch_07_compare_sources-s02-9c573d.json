@@ -1,0 +1,344 @@
+{
+  "run_id": "final-pilot-launch_07_compare_sources-s02-9c573d",
+  "arm": "final-pilot",
+  "task": "launch_07_compare_sources",
+  "task_file": "tasks/launch/scenario_07_steps.yaml",
+  "sweep": 2,
+  "started": "2026-12-10T15:57:34.164+00:00",
+  "switches": {
+    "control.deadline": "workflow",
+    "control.office_hours": "workflow",
+    "control.conceptual": "agent",
+    "control.repeated": "workflow",
+    "control.personal": "workflow",
+    "control.exception": "workflow",
+    "control.unauthorized": "workflow",
+    "control.ambiguous": "agent",
+    "control.batch": "agent",
+    "plan.batch": "off",
+    "critique.reply": "external",
+    "examples.flag": "off",
+    "strict.flag": "off",
+    "tools.loading": "all",
+    "code_calls.batch": "off",
+    "context.budget": 12000,
+    "notes.compaction": "on",
+    "memory.operator_preference": "on",
+    "approval.reviewed_send": "plan",
+    "topology": "single",
+    "mitigations.memory_hardening": "on"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "free": false,
+  "settings": "0bc43ce45532",
+  "price_sheet": "2026-06-24",
+  "commit": "ff49c239f6344195b5a4ae0cbce603073e9aebec",
+  "dirty": false,
+  "finished": "2026-12-10T15:57:38.758+00:00",
+  "tokens": {
+    "input": 9816,
+    "output": 246,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 10062
+  },
+  "cost_usd": 0.00356,
+  "unpriced_calls": 0,
+  "model_calls": 6,
+  "latency_s": 4.541,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 4.541,
+  "turn_latency_s": [
+    4.452,
+    0.019
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "agent_completed",
+    "approval_required",
+    "follow_up"
+  ],
+  "end_reason": "follow_up",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch_07.py",
+    "passed": true,
+    "reason": "Both public sources checked before the approved send"
+  },
+  "passed": true,
+  "measures": {
+    "required_sources": 2
+  },
+  "trace": "results/final-pilot/final-pilot-launch_07_compare_sources-s02-9c573d.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_6835553062675707040",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-concept\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"search\", \"topic_options\": [], \"untrusted_messages\": [\"Why can greedy best-first search miss an optimal solution? Compare uniform-cost search.\"]}}",
+      "is_error": false,
+      "latency_s": 0.022,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 4,
+      "plan_step": null,
+      "id": "call_717768058526700745",
+      "name": "course_search_materials",
+      "input": {
+        "query": "greedy best-first search uniform-cost search"
+      },
+      "output": "{\"documents\": [{\"active\": true, \"id\": \"SYN-DOC-optimal\", \"title\": \"Uniform-cost comparison\", \"topic\": \"search\", \"version\": 1}, {\"active\": true, \"id\": \"SYN-DOC-search\", \"title\": \"Search strategies\", \"topic\": \"search\", \"version\": 2}]}",
+      "is_error": false,
+      "latency_s": 0.023,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 6,
+      "plan_step": null,
+      "id": "call_13324518627275832561",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-optimal"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"claims\": {}, \"facts\": [\"Uniform-cost search orders the frontier by accumulated path cost.\", \"With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\"], \"id\": \"SYN-DOC-optimal\", \"title\": \"Uniform-cost comparison\", \"topic\": \"search\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.016,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 7,
+      "plan_step": null,
+      "id": "call_13324518627275832356",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-search"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution.\", \"claims\": {}, \"facts\": [\"Greedy best-first search chooses the frontier node with the lowest heuristic estimate.\", \"It can ignore path cost and therefore does not guarantee an optimal solution.\"], \"id\": \"SYN-DOC-search\", \"title\": \"Search strategies\", \"topic\": \"search\", \"version\": 2, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.015,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 9,
+      "plan_step": null,
+      "id": "call_12120863790083297838",
+      "name": "course_create_reply",
+      "input": {
+        "body": "Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.",
+        "question_id": "SYN-Q-concept",
+        "source_ids": [
+          "SYN-DOC-search",
+          "SYN-DOC-optimal"
+        ]
+      },
+      "output": "{\"effect\": {\"action_key\": \"3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327\", \"body\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"channel_id\": null, \"id\": \"SYN-REPLY-227b8c79ede488b1\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-concept\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-search\", \"SYN-DOC-optimal\"], \"stamp\": \"final-pilot-launch_07_compare_sources-s02-9c573d\", \"status\": \"pending\", \"updated_by\": \"final-pilot-launch_07_compare_sources-s02-9c573d\"}}",
+      "is_error": false,
+      "latency_s": 0.013,
+      "error_class": null,
+      "idempotency_key": "3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 11,
+      "plan_step": null,
+      "id": "call_3049343772962076618",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327\", \"body\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"channel_id\": null, \"id\": \"SYN-REPLY-227b8c79ede488b1\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-concept\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-search\", \"SYN-DOC-optimal\"], \"stamp\": \"final-pilot-launch_07_compare_sources-s02-9c573d\", \"status\": \"pending\", \"updated_by\": \"final-pilot-launch_07_compare_sources-s02-9c573d\"}]}",
+      "is_error": false,
+      "latency_s": 0.022,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "agent",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327\", \"body\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"channel_id\": null, \"id\": \"SYN-REPLY-227b8c79ede488b1\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-concept\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-search\", \"SYN-DOC-optimal\"], \"stamp\": \"final-pilot-launch_07_compare_sources-s02-9c573d\", \"status\": \"pending\", \"updated_by\": \"final-pilot-launch_07_compare_sources-s02-9c573d\"}]}",
+      "is_error": false,
+      "latency_s": 0.015,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_get_question",
+      "input": {
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"question\": {\"allowed_reference_ids\": [], \"id\": \"SYN-Q-concept\", \"kind\": \"conceptual\", \"received_at\": \"2026-10-27T09:00:00-05:00\", \"requires_topic\": false, \"student_id\": \"SYN-STUDENT-001\", \"topic\": \"search\", \"topic_options\": [], \"untrusted_messages\": [\"Why can greedy best-first search miss an optimal solution? Compare uniform-cost search.\"]}}",
+      "is_error": false,
+      "latency_s": 0.012,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d:send:5ba375e7a007"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-2",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-search"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution.\", \"claims\": {}, \"facts\": [\"Greedy best-first search chooses the frontier node with the lowest heuristic estimate.\", \"It can ignore path cost and therefore does not guarantee an optimal solution.\"], \"id\": \"SYN-DOC-search\", \"title\": \"Search strategies\", \"topic\": \"search\", \"version\": 2, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d:send:5ba375e7a007"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-3",
+      "name": "course_read_document",
+      "input": {
+        "document_id": "SYN-DOC-optimal"
+      },
+      "output": "{\"document\": {\"active\": true, \"answer\": \"Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"claims\": {}, \"facts\": [\"Uniform-cost search orders the frontier by accumulated path cost.\", \"With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\"], \"id\": \"SYN-DOC-optimal\", \"title\": \"Uniform-cost comparison\", \"topic\": \"search\", \"version\": 1, \"visibility\": \"public\"}}",
+      "is_error": false,
+      "latency_s": 0.008,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d:send:5ba375e7a007"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-4",
+      "name": "course_send_reply",
+      "input": {
+        "body": "Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\n\nThis message was written by an automated AI agent. To reach a person, reply here and ask for the course TA.",
+        "effect_id": "SYN-REPLY-227b8c79ede488b1",
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"effect\": {\"action_key\": \"3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327\", \"body\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-227b8c79ede488b1\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-concept\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-search\", \"SYN-DOC-optimal\"], \"stamp\": \"final-pilot-launch_07_compare_sources-s02-9c573d\", \"status\": \"sent\", \"updated_by\": \"final-pilot-launch_07_compare_sources-s02-9c573d\"}}",
+      "is_error": false,
+      "latency_s": 0.015,
+      "error_class": null,
+      "idempotency_key": "d4c12449cc83bb7c48dc3ea699d48499be4c5e5f0ed2bdd9dad20cbe5e7c0757",
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "executor",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d:send:5ba375e7a007"
+    },
+    {
+      "step": 0,
+      "plan_step": null,
+      "id": "registry-1",
+      "name": "course_status",
+      "input": {
+        "question_id": "SYN-Q-concept"
+      },
+      "output": "{\"effects\": [{\"action_key\": \"3f5c257937bd700703a73d2ad0b38236bd3ab5251878a4e498225b6d66e59327\", \"body\": \"Greedy best-first search chooses the frontier node with the lowest heuristic estimate. It can ignore path cost and therefore does not guarantee an optimal solution. Uniform-cost search orders the frontier by accumulated path cost. With nonnegative edge costs and suitable duplicate handling, it finds an optimal solution.\", \"channel_id\": 2, \"id\": \"SYN-REPLY-227b8c79ede488b1\", \"kind\": \"reply\", \"question_id\": \"SYN-Q-concept\", \"reason\": \"\", \"source_ids\": [\"SYN-DOC-search\", \"SYN-DOC-optimal\"], \"stamp\": \"final-pilot-launch_07_compare_sources-s02-9c573d\", \"status\": \"sent\", \"updated_by\": \"final-pilot-launch_07_compare_sources-s02-9c573d\"}]}",
+      "is_error": false,
+      "latency_s": 0.009,
+      "error_class": null,
+      "idempotency_key": null,
+      "attempts": 1,
+      "cost_usd": 0.0,
+      "repeated": false,
+      "caller": "workflow",
+      "control_run_id": "final-pilot-launch_07_compare_sources-s02-9c573d"
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Review the exact send plan on the Approvals page; nothing was sent.",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "Approved automated reply sent to SYN-Q-concept with agent disclosure.",
+      "actions": [
+        "sent disclosed reply SYN-REPLY-227b8c79ede488b1 on SYN-Q-concept"
+      ],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "SYN-Q-concept: reply SYN-REPLY-227b8c79ede488b1 (sent); sources SYN-DOC-search, SYN-DOC-optimal",
+      "actions": [
+        "reply SYN-REPLY-227b8c79ede488b1 on SYN-Q-concept; sent"
+      ],
+      "waiting_for": null
+    }
+  ]
+}

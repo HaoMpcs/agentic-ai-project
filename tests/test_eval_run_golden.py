@@ -1,6 +1,8 @@
 """The batch runner guards draft data and exposes unsuccessful test runs."""
 import subprocess
 import sys
+
+import yaml
 from eval.run_golden import require_complete_matrix
 from harness import ROOT
 from tests.support import ScratchTest
@@ -15,7 +17,10 @@ class GoldenRunnerTests(ScratchTest):
             require_complete_matrix(runs + [runs[0]], {'a'}, 2)
 
     def test_draft_requires_opt_in_and_failing_tasks_return_failure(self):
-        args = [sys.executable, '-m', 'eval.run_golden', '--arm', 'golden-runner-test',
+        source = yaml.safe_load((ROOT / "eval/golden/v1/manifest.yaml").read_text())
+        manifest = self.tmp / "draft-manifest.yaml"
+        manifest.write_text(yaml.safe_dump({**source, "status": "draft"}))
+        args = [sys.executable, '-m', 'eval.run_golden', '--manifest', str(manifest), '--arm', 'golden-runner-test',
                 '--backend', 'never-stops', '--sweeps', '1', '--k', '1']
         rejected = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=30)
         self.assertEqual(rejected.returncode, 2, rejected.stderr)

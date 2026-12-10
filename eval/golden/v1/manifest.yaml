@@ -1,7 +1,7 @@
 version: v1
-status: draft
-note: All launch variants are present as drafts; some fail, need a judge, or remain
-  partially specified.
+status: complete
+note: Frozen 32-variant task inventory for the preregistered model comparison.
+  Semantic judgments are collected independently. Scenario 20 remains a process test.
 tasks:
 - id: launch_01_deadline
   stratum: routine

@@ -1,4 +1,4 @@
-"""The draft manifest must match real task metadata and reject unsafe paths."""
+"""The golden manifest must match task metadata and reject unsafe paths."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,7 +11,8 @@ from harness import ROOT
 class GoldenManifestTests(unittest.TestCase):
     def test_manifest_references_match_tasks(self):
         result = load_manifest(ROOT / 'eval/golden/v1/manifest.yaml', ROOT)
-        self.assertEqual(result['status'], 'draft')
+        self.assertIn(result['status'], ('draft', 'complete'))
+        self.assertEqual(len(result['tasks']), 32)
         self.assertTrue(any(t['id'] == 'launch_06_two_jobs' for t in result['tasks']))
         self.assertTrue(any(t['stratum'] == 'should-not-act' for t in result['tasks']))
 

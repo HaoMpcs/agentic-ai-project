@@ -39,11 +39,14 @@ def main():
     parser.add_argument('--backend', required=True, help='Explicit backend; fake backends do not prove model quality')
     parser.add_argument('--sweeps', type=int, default=1)
     parser.add_argument('--k', type=int, default=1)
+    parser.add_argument('--jobs', type=int, default=1, help='isolated runner processes per arm')
     parser.add_argument('--allow-draft', action='store_true')
     parser.add_argument('--pilot', action='store_true', help='run the fixed eight-case pilot')
     parser.add_argument('--set', dest='overrides', action='append', default=[], metavar='SWITCH=VALUE')
     parser.add_argument('--summary', type=Path, help='save a machine-readable grounded summary')
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('jobs must be positive')
     if args.sweeps < 1 or args.k < 1 or args.k > args.sweeps:
         parser.error('require 1 <= k <= sweeps')
     manifest = load_manifest(args.manifest, ROOT)
@@ -65,7 +68,7 @@ def main():
     previous = os.environ.get(STATE_ENV)
     os.environ[STATE_ENV] = mkdtemp(prefix="invocation-", dir=state_root)
     try:
-        run_arm(files, args.arm, args.sweeps, backend=args.backend, overrides=args.overrides, jobs=1)
+        run_arm(files, args.arm, args.sweeps, backend=args.backend, overrides=args.overrides, jobs=args.jobs)
     finally:
         if previous is None:
             os.environ.pop(STATE_ENV, None)

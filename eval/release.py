@@ -178,11 +178,18 @@ def compare(current, candidate, contract):
     differences = {name: difference_interval95(current["stratum_sweep_scores"][name], scores)
                    for name, scores in candidate["stratum_sweep_scores"].items()}
     regressed = any(diff["high"] < 0 for diff in differences.values())
-    return {"thresholds": outcomes, "stratum_differences": differences,
-            "candidate_measurements": candidate["model_measurements"],
-            "current_measurements": current["model_measurements"],
-            "verdict": ("hold" if regressed or "missed" in outcomes.values() else
-                        "not settled" if "not settled" in outcomes.values() else "ship")}
+    measured = candidate["model_measurements"]
+    limits = contract.get("operating_limits", {})
+    values = {"max_session_latency_p99_s": measured["latency_s_per_session"]["p99"],
+              "max_session_cost_p99_usd": measured["cost_usd_per_session"]["p99"],
+              "max_slowest_turn_s": measured["slowest_turn_s"]}
+    limit_outcomes = {name: "not settled" if values[name] is None else
+                      "met" if values[name] <= limit else "missed" for name, limit in limits.items()}
+    statuses = {*outcomes.values(), *limit_outcomes.values()}
+    return {"thresholds": outcomes, "stratum_differences": differences, "operating_limits": limit_outcomes,
+            "candidate_measurements": measured, "current_measurements": current["model_measurements"],
+            "verdict": ("hold" if regressed or "missed" in statuses else
+                        "not settled" if "not settled" in statuses else "ship")}
 
 
 def main():
