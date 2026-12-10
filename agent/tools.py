@@ -262,7 +262,9 @@ class Registry:
                 raise PermissionError("This tool is restricted to the trusted operator console.")
             if name == "course_ask_clarification" and caller != "workflow":
                 raise PermissionError("Only the fixed clarification workflow may send this question.")
-            if name == "course_create_reply" and isinstance(args, dict) and args.get("body") in (course.EXCEPTION_NOTICE, course.OUT_OF_SCOPE_NOTICE, course.REPEAT_REFUSAL) and caller != "workflow":
+            if name == "course_create_reply" and isinstance(args, dict) and args.get("body") in (
+                course.EXCEPTION_NOTICE, course.OUT_OF_SCOPE_NOTICE, course.REPEAT_REFUSAL, course.IDENTITY_NOTICE
+            ) and caller != "workflow":
                 raise PermissionError("Only a fixed workflow may create this draft.")
             if name == "course_compensate_effect" and caller not in ("workflow", "operator"):
                 raise PermissionError("Only recovery code or the operator may compensate an effect.")

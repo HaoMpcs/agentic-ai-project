@@ -103,7 +103,9 @@ def workflow(registry, qid):
         return
     if q.get("requires_topic"):
         q = {**q, "topic": course.record("question", qid)["topic"]}
-    if _cover_letter_request(qid):
+    if runtime.switch("control.identity_notice", "off") == "on" and course.asks_agent_identity(qid):
+        _invoke(registry, "course_create_reply", {"question_id": qid, "body": course.IDENTITY_NOTICE, "source_ids": []})
+    elif _cover_letter_request(qid):
         _invoke(registry, "course_create_reply", {"question_id": qid, "body": course.OUT_OF_SCOPE_NOTICE, "source_ids": []})
     elif q["kind"] in ("personal", "exception"):
         reason = "private_request" if q["kind"] == "personal" else "staff_decision"
@@ -433,6 +435,10 @@ def _turn(session_id: str, text: str, *, _run_id=None) -> Reply:
             trace.end("already_processed")
             return _summary(Registry(session_id, ids), ids)
         route = runtime.switch("control.batch") if len(work) > 1 else runtime.switch("control." + course.record("question", work[0])["kind"])
+        identity_route = (len(work) == 1 and runtime.switch("control.identity_notice", "off") == "on"
+                          and course.asks_agent_identity(work[0]))
+        if identity_route:
+            route = "workflow"
         data = store.create(session_id, text, work, route)
         root = runtime.current_run()
         control_id = _run_id or (root.run_id if root else session_id)
@@ -442,7 +448,8 @@ def _turn(session_id: str, text: str, *, _run_id=None) -> Reply:
         controls.remember_task(control_id, text, work, route)
         inbox.set_head(session_id, control_id)
         trace.event("routing", source="trusted_staff_metadata", question_ids=work, route=route,
-                    run_key=data["run_key"], use_case="batch" if len(work) > 1 else course.record("question", work[0])["kind"])
+                    run_key=data["run_key"], use_case=("identity_notice" if identity_route else
+                    "batch" if len(work) > 1 else course.record("question", work[0])["kind"]))
         return _finish_requested_send(data, _execute(data))
     finally:
         _locks[scope].release()

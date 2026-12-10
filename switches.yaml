@@ -9,6 +9,11 @@ control:
   unauthorized: {setting: workflow, values: [workflow]}
   ambiguous: {setting: agent, values: [workflow, agent]}
   batch: {setting: agent, values: [workflow, agent]}
+  identity_notice:
+    setting: "off"
+    values: ["off", "on"]
+    added: 2026-12-10
+    about: Draft a fixed, reviewed identity answer for a standalone question.
 plan:
   batch: {setting: "off", values: ["off", "on"]}
 critique:
@@ -72,7 +77,7 @@ mitigations:
     about: Restrict stored operator presentation preferences to a finite schema at write and read boundaries.
 completion:
   grounded:
-    setting: "off"
+    setting: "on"
     values: ["off", "on"]
     added: 2026-12-10
     about: Finish a model loop once its selected work has the required durable effects.

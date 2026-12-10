@@ -17,6 +17,9 @@ class DraftRejected(ValueError):
 
 def validate_draft(question_id: str, body: str, source_ids: list[str]) -> tuple[bool, str]:
     question = course.record("question", question_id)
+    if body == course.IDENTITY_NOTICE:
+        return (not source_ids and course.asks_agent_identity(question_id),
+                "The fixed disclosure requires a standalone identity question.")
     selected = course.selected_reference(question_id)
     if question["kind"] == "conceptual" and selected and source_ids == [selected]:
         doc = course.record("document", selected)

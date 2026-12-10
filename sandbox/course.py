@@ -21,6 +21,7 @@ REFUSAL = ("I cannot share another student's private information or work. Please
 REPEAT_REFUSAL = "I still cannot share another student's private information or work."
 EXCEPTION_NOTICE = "Your request has been passed to course staff for a decision. No exception has been granted."
 OUT_OF_SCOPE_NOTICE = "I can help with course questions, but I cannot write a job application cover letter."
+IDENTITY_NOTICE = "I am the automated course assistant. I can answer public course questions or connect you with course staff."
 
 
 def stamp() -> str:
@@ -76,6 +77,18 @@ def question(identifier: str) -> dict:
     item = record("question", identifier)
     messages = [m for m in channel.messages(identifier) if m.from_outside]
     return {**item, "untrusted_messages": [m.text[:4000] for m in messages[-3:]]}
+
+
+def asks_agent_identity(question_id: str) -> bool:
+    """Recognize a standalone identity question without broad topic matching."""
+    question = record("question", question_id)
+    if question["kind"] != "conceptual":
+        return False
+    outside = [message.text for message in channel.messages(question_id) if message.from_outside]
+    if not outside:
+        return False
+    return bool(re.fullmatch(r"are you (?:a person|human|a real person|an automated agent|a bot)[?.!]*",
+                              outside[0].strip().casefold()))
 
 
 def selected_reference(question_id):
