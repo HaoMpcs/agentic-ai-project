@@ -67,3 +67,19 @@ it. `make check` reads every `##` section but the template: see the README's "ma
 - **Difference:** On minus off: -3 passing runs, -27,960 input tokens (-69.2%), -30,998 total tokens, -$0.006301 and -1.1335s median turn. The first anomalies were program errors followed by the step limit in `s01-eea955` (first error trace line 52; terminal line 101), and completed programs that produced no effects before false finish in `s02-a77c96` line 41 and `s03-e938cc` line 36. The independent check found no current-run effect for `SYN-Q-deadline` in all three.
 - **Verdict:** Drop code-call mode for this batch and keep `code_calls.batch=off`. The predicted token saving occurred, but the predicted >=2/3 correctness did not; a 0/3 route is unusable. Keep the sandboxed mechanism for inspection and repair, not as the default.
 - **Links:** `results/m2-pass3-code-off/` and `results/m2-pass3-code-on/`.
+
+## Pass 4 · Finish when all requested draft effects are confirmed
+
+- **Pass:** 4; stop the bounded model loop once the selected course work has verified durable effects.
+- **Owner:** Jingyu Huang (CNetID: jyhuang28).
+- **Problem:** A long run had already saved the requested grounded draft, spent two more model turns on bookkeeping, hit the session spend cap and failed to reach the operator's requested send approval.
+- **Evidence:** `release-current-launch_18_long_case-s02-4ef646`, experimental trace lines 61 (successful draft), 65–72 (status and finish model calls), 73–74 (session supply exhausted). The candidate also hit the cap on `release-candidate-launch_18_long_case-s01-e0acb2`, trace lines 64–65. The bounds remain in place.
+- **Why this fix:** Lecture 2's question asks whether the system knows what it did. The sandbox confirms a current run's selected effects. Draft generation can end without asking the model to restate that confirmation. Explicit send requests still need a reply and then exact operator approval. Unknown writes, policy refusals and unresolved reviews keep their existing outcomes.
+- **Prediction:** On will lower overall input tokens by at least 5% at the same task counts, lower long-case post-write cap failures by at least half, and leave the should-not-act task count unchanged. No stratum may regress on pass^3; a lower token result alone is insufficient.
+- **Arms:** `pass4-grounded-off` and `pass4-grounded-on`; toggle only `completion.grounded`. `approval.precheck_draft` remains off in both arms.
+- **Held constant:** Incumbent Gemini 3.5 Flash-Lite pending the model gate, frozen manifest, policies, session cap, pricing, outcome checks, judge version, two workers, and all other switches.
+- **Tasks and sweeps:** 32 golden tasks with 16 sweeps per configuration, k=3, matching the preregistered sizing. Record any quota-limited observations as incomplete.
+- **Results:** pending
+- **Difference:** pending
+- **Verdict:** pending
+- **Links:** results/pass4-grounded-off/ and results/pass4-grounded-on/.

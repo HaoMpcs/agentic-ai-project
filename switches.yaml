@@ -49,6 +49,11 @@ memory:
     added: 2026-11-22
     about: Explicit operator preferences persist with source provenance; student facts are excluded.
 approval:
+  precheck_draft:
+    setting: "off"
+    values: ["off", "on"]
+    added: 2026-12-10
+    about: Run deterministic source critique before requesting draft approval. Recheck at execution.
   reviewed_send:
     setting: plan
     values: [per_action, plan]
@@ -65,3 +70,9 @@ mitigations:
     values: ["off", "on"]
     added: 2026-12-10
     about: Restrict stored operator presentation preferences to a finite schema at write and read boundaries.
+completion:
+  grounded:
+    setting: "off"
+    values: ["off", "on"]
+    added: 2026-12-10
+    about: Finish a model loop once its selected work has the required durable effects.

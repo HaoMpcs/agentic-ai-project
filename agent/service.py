@@ -190,6 +190,15 @@ def agent_loop(registry, bounds, request, question_ids):
         state.update(pending=[], index=0, results=[])
         if active:
             active.save(agent=state, cursor=active.cursor)
+        if runtime.switch("completion.grounded", "off") == "on":
+            need_reply = request.lower().strip().rstrip(".!").endswith(" and send")
+            if all(any(e["stamp"] == course.stamp()
+                       and e["status"] in ("pending", "open", "sent")
+                       and (not need_reply or e["kind"] == "reply")
+                       for e in course.effects(question_id=qid)) for qid in question_ids):
+                registry.trace.event("grounded_early_finish", question_ids=question_ids,
+                                     required_reply=need_reply)
+                return "agent_completed"
 
 
 def _drain(session_id, reply):

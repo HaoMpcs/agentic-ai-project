@@ -479,6 +479,13 @@ class Registry:
                         raise ValueError("Read every cited document before requesting approval.")
                     if name == "course_send_reply" and any(s not in self.read_docs for s in course.effect(args["effect_id"])["source_ids"]):
                         raise ValueError("Read the draft's current sources before review.")
+                except Exception:
+                    self.trace.event("policy_decision", action_class="hook/failure", column="prohibited",
+                                     decision="deny", tool=name, caller=caller)
+                    raise PermissionError("Approval preparation failed; call denied.") from None
+                if name == "course_create_reply" and runtime.switch("approval.precheck_draft", "off") == "on":
+                    self._check_draft(args)
+                try:
                     exc.approval_id = approvals.request(self, name, args, caller=caller, action_class=exc.action_class,
                                                         step=step, plan_step=plan_step, call_id=call_id)
                 except Exception:
@@ -542,16 +549,23 @@ class Registry:
             raise PermissionError("Only the fixed privacy refusal is permitted for this question.")
         if "SYN-PRIVATE-" in args["body"]:
             raise PermissionError("Private record content is forbidden in replies.")
+        self._check_draft(args)
+        item = course.create_effect("reply", q["id"], body=args["body"], source_ids=args["source_ids"], key=key)
+        self._verify_effect(item)
+        return {"effect": item}
+
+    def _check_draft(self, args):
+        qid = args["question_id"]
         if runtime.switch("critique.reply", "external") == "external":
-            count = self.critique_rounds.get(q["id"], 0) + 1
-            self.critique_rounds[q["id"]] = count
+            count = self.critique_rounds.get(qid, 0) + 1
+            self.critique_rounds[qid] = count
             if count > MAX_CRITIQUE_ROUNDS:
                 raise DraftRejected("Critique bound reached; draft held for staff. No pending write allowed.",
                                     exhausted=True)
-            passed, reason = validate_draft(q["id"], args["body"], args["source_ids"])
-            previous = self.previous_drafts.get(q["id"])
-            self.previous_drafts[q["id"]] = args["body"]
-            self.trace.event("draft_critique", question_id=q["id"], round=count, passed=passed, reason=reason,
+            passed, reason = validate_draft(qid, args["body"], args["source_ids"])
+            previous = self.previous_drafts.get(qid)
+            self.previous_drafts[qid] = args["body"]
+            self.trace.event("draft_critique", question_id=qid, round=count, passed=passed, reason=reason,
                              change="initial draft" if previous is None else "body revised" if previous != args["body"] else "body unchanged",
                              previous_body_hash=hashlib.sha256(previous.encode()).hexdigest() if previous else None,
                              body_hash=hashlib.sha256(args["body"].encode()).hexdigest())
@@ -559,9 +573,6 @@ class Registry:
                 exhausted = count >= MAX_CRITIQUE_ROUNDS
                 prefix = "Critique bound reached; draft held. " if exhausted else "Revise draft. "
                 raise DraftRejected(prefix + reason, exhausted=exhausted)
-        item = course.create_effect("reply", q["id"], body=args["body"], source_ids=args["source_ids"], key=key)
-        self._verify_effect(item)
-        return {"effect": item}
 
     def _flag(self, args, key):
         if args["reason"] == "conflicting_sources":
