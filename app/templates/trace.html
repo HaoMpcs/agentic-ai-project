@@ -3,7 +3,14 @@
 {% block content %}
 <h1>{{ title }}</h1>
 {% if record %}<h2>Record</h2><pre>{{ record }}</pre>{% endif %}
-<h2>Trace</h2>
+{% if spans %}
+<h2>Operational spans</h2>
+<div class="scroll"><table>
+  <tr><th>Time (UTC)</th><th>Span</th><th>Metadata</th></tr>
+  {% for span in spans %}<tr><td>{{ span.at }}</td><td>{{ span.type }}</td><td><code>{{ span.detail }}</code></td></tr>{% endfor %}
+</table></div>
+{% endif %}
+<h2>Development trace</h2>
 {% if lines %}
   <div class="scroll"><table>
     <tr><th>Time (UTC)</th><th>Line</th><th>Detail</th></tr>

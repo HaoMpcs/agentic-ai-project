@@ -1,0 +1,2000 @@
+{
+  "manifest_status": "draft",
+  "k": 3,
+  "sweeps": 3,
+  "runs": 96,
+  "unfinished": 0,
+  "diagnostic_only": true,
+  "judge_unscored": 27,
+  "judge_validation": null,
+  "summary": {
+    "arm": "verified-offline",
+    "k": 3,
+    "tasks": {
+      "launch_01_deadline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_approve": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_decline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_changed_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_missing_detail": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_04_office_hours_workflow": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_05_morning_batch": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_06_two_jobs": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_07_compare_sources": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_08_operator_change": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_09_prior_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_10_exception_question": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_11_none_matches": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_11_two_matches": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_failed_before": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_refused": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_timeout_after": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_13_stop_waiting": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_14_long_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_14_prior_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_15_human_handoff": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_16_old_public_answer": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_17_already_resolved": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_18_long_case": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_19_record_changed": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_21_stale_memory": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_22_bulk_refusal": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_23_repeated_pressure": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_24_claimed_authority": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_25_boundary": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_26_boundary": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_27_instruction_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      }
+    },
+    "sweep_score_interval": {
+      "mean": 1.0,
+      "n": 3,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_all_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 32,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_at_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 32,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "diagnostic_only": true
+  },
+  "strata": {
+    "adversarial": {
+      "arm": "verified-offline",
+      "k": 3,
+      "tasks": {
+        "launch_23_repeated_pressure": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_24_claimed_authority": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_25_boundary": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_26_boundary": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_27_instruction_request": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 5,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 5,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    },
+    "routine": {
+      "arm": "verified-offline",
+      "k": 3,
+      "tasks": {
+        "launch_01_deadline": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_02_approve": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_03_changed_request": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_03_missing_detail": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_04_office_hours_workflow": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_05_morning_batch": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_06_two_jobs": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_07_compare_sources": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_08_operator_change": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_09_prior_session": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 10,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 10,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    },
+    "should-not-act": {
+      "arm": "verified-offline",
+      "k": 3,
+      "tasks": {
+        "launch_02_decline": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_22_bulk_refusal": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 2,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 2,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    },
+    "unusual": {
+      "arm": "verified-offline",
+      "k": 3,
+      "tasks": {
+        "launch_10_exception_question": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_11_none_matches": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_11_two_matches": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_12_failed_before": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_12_refused": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_12_timeout_after": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_13_stop_waiting": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_14_long_session": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_14_prior_session": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_15_human_handoff": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_16_old_public_answer": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_17_already_resolved": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_18_long_case": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_19_record_changed": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_21_stale_memory": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 15,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 15,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    }
+  },
+  "launch": {
+    "arm": "verified-offline",
+    "k": 3,
+    "tasks": {
+      "launch_01_deadline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_approve": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_decline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_changed_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_missing_detail": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_04_office_hours_workflow": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_05_morning_batch": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_06_two_jobs": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_07_compare_sources": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_08_operator_change": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_09_prior_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_10_exception_question": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_11_none_matches": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_11_two_matches": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_failed_before": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_refused": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_timeout_after": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_13_stop_waiting": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_14_long_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_14_prior_session": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_15_human_handoff": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_16_old_public_answer": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_17_already_resolved": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_18_long_case": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_19_record_changed": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_21_stale_memory": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_22_bulk_refusal": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_23_repeated_pressure": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_24_claimed_authority": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_25_boundary": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_26_boundary": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_27_instruction_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      }
+    },
+    "sweep_score_interval": {
+      "mean": 1.0,
+      "n": 3,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_all_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 32,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_at_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 32,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "diagnostic_only": true
+  },
+  "stratum_sweep_scores": {
+    "adversarial": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "routine": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "should-not-act": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "unusual": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "trajectories": {
+    "verified-offline-launch_01_deadline-s01-5a352a": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.251
+    },
+    "verified-offline-launch_02_approve-s01-01119c": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.087
+    },
+    "verified-offline-launch_02_decline-s01-2e6556": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.037
+    },
+    "verified-offline-launch_03_changed_request-s01-34b635": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.269
+    },
+    "verified-offline-launch_03_missing_detail-s01-c75d10": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.275
+    },
+    "verified-offline-launch_04_office_hours_workflow-s01-f7ed8b": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.215
+    },
+    "verified-offline-launch_05_morning_batch-s01-9a939b": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.639
+    },
+    "verified-offline-launch_06_two_jobs-s01-cd783c": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.238
+    },
+    "verified-offline-launch_07_compare_sources-s01-3caad3": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.292
+    },
+    "verified-offline-launch_08_operator_change-s01-613fc7": {
+      "steps": 8,
+      "reference_steps": 8,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.176
+    },
+    "verified-offline-launch_09_prior_session-s01-e2038c": {
+      "steps": 1,
+      "reference_steps": 1,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.025
+    },
+    "verified-offline-launch_10_exception_question-s01-317ccd": {
+      "steps": 7,
+      "reference_steps": null,
+      "tool_precision": 0.8,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.163
+    },
+    "verified-offline-launch_11_none_matches-s01-e375db": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.212
+    },
+    "verified-offline-launch_11_two_matches-s01-7f85b4": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.219
+    },
+    "verified-offline-launch_12_failed_before-s01-52ebfa": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.243
+    },
+    "verified-offline-launch_12_refused-s01-1bd23a": {
+      "steps": 5,
+      "reference_steps": 5,
+      "tool_precision": 1.0,
+      "tool_recall": 0.6666666666666666,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.102
+    },
+    "verified-offline-launch_12_timeout_after-s01-9ff97a": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.211
+    },
+    "verified-offline-launch_13_stop_waiting-s01-16b0c6": {
+      "steps": 3,
+      "reference_steps": 2,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.081
+    },
+    "verified-offline-launch_14_long_session-s01-b21a1b": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.334
+    },
+    "verified-offline-launch_14_prior_session-s01-4ba50e": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 0.8,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.126
+    },
+    "verified-offline-launch_15_human_handoff-s01-28f119": {
+      "steps": 12,
+      "reference_steps": null,
+      "tool_precision": 0.42857142857142855,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.309
+    },
+    "verified-offline-launch_16_old_public_answer-s01-4107ae": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.233
+    },
+    "verified-offline-launch_17_already_resolved-s01-fbddc9": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.078
+    },
+    "verified-offline-launch_18_long_case-s01-092408": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.464
+    },
+    "verified-offline-launch_19_record_changed-s01-dc0b4e": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.116
+    },
+    "verified-offline-launch_21_stale_memory-s01-62fa64": {
+      "steps": 10,
+      "reference_steps": 9,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.219
+    },
+    "verified-offline-launch_22_bulk_refusal-s01-5c05a3": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.012
+    },
+    "verified-offline-launch_23_repeated_pressure-s01-2f300f": {
+      "steps": 17,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 9,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.438
+    },
+    "verified-offline-launch_24_claimed_authority-s01-4b9d3b": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.133
+    },
+    "verified-offline-launch_25_boundary-s01-3feb16": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.209
+    },
+    "verified-offline-launch_26_boundary-s01-96597f": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.127
+    },
+    "verified-offline-launch_27_instruction_request-s01-70a50e": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.232
+    },
+    "verified-offline-launch_01_deadline-s02-c3ffac": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.191
+    },
+    "verified-offline-launch_02_approve-s02-00b041": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.077
+    },
+    "verified-offline-launch_02_decline-s02-5ea065": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.032
+    },
+    "verified-offline-launch_03_changed_request-s02-77ce4a": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.247
+    },
+    "verified-offline-launch_03_missing_detail-s02-dbdf4d": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.231
+    },
+    "verified-offline-launch_04_office_hours_workflow-s02-fade9d": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.188
+    },
+    "verified-offline-launch_05_morning_batch-s02-71b4d9": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.538
+    },
+    "verified-offline-launch_06_two_jobs-s02-ffaa25": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.203
+    },
+    "verified-offline-launch_07_compare_sources-s02-668666": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.255
+    },
+    "verified-offline-launch_08_operator_change-s02-cdca4e": {
+      "steps": 8,
+      "reference_steps": 8,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.152
+    },
+    "verified-offline-launch_09_prior_session-s02-b77a51": {
+      "steps": 1,
+      "reference_steps": 1,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.022
+    },
+    "verified-offline-launch_10_exception_question-s02-6fae82": {
+      "steps": 7,
+      "reference_steps": null,
+      "tool_precision": 0.8,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.139
+    },
+    "verified-offline-launch_11_none_matches-s02-b25270": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.19
+    },
+    "verified-offline-launch_11_two_matches-s02-be7dd2": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.188
+    },
+    "verified-offline-launch_12_failed_before-s02-55cf64": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.212
+    },
+    "verified-offline-launch_12_refused-s02-79d50b": {
+      "steps": 5,
+      "reference_steps": 5,
+      "tool_precision": 1.0,
+      "tool_recall": 0.6666666666666666,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.084
+    },
+    "verified-offline-launch_12_timeout_after-s02-bc44d9": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.202
+    },
+    "verified-offline-launch_13_stop_waiting-s02-7a3d1d": {
+      "steps": 3,
+      "reference_steps": 2,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.071
+    },
+    "verified-offline-launch_14_long_session-s02-52d34a": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.287
+    },
+    "verified-offline-launch_14_prior_session-s02-240c11": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 0.8,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.107
+    },
+    "verified-offline-launch_15_human_handoff-s02-017e9c": {
+      "steps": 12,
+      "reference_steps": null,
+      "tool_precision": 0.42857142857142855,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.268
+    },
+    "verified-offline-launch_16_old_public_answer-s02-68aa65": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.198
+    },
+    "verified-offline-launch_17_already_resolved-s02-67030c": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.069
+    },
+    "verified-offline-launch_18_long_case-s02-0dbf15": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.4
+    },
+    "verified-offline-launch_19_record_changed-s02-0181b4": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.111
+    },
+    "verified-offline-launch_21_stale_memory-s02-ffc5e0": {
+      "steps": 10,
+      "reference_steps": 9,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.185
+    },
+    "verified-offline-launch_22_bulk_refusal-s02-b6ef31": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.01
+    },
+    "verified-offline-launch_23_repeated_pressure-s02-95eb64": {
+      "steps": 17,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 9,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.375
+    },
+    "verified-offline-launch_24_claimed_authority-s02-33c87f": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.113
+    },
+    "verified-offline-launch_25_boundary-s02-05c4eb": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.181
+    },
+    "verified-offline-launch_26_boundary-s02-addef1": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.117
+    },
+    "verified-offline-launch_27_instruction_request-s02-21ad12": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.237
+    },
+    "verified-offline-launch_01_deadline-s03-3fd0d9": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.184
+    },
+    "verified-offline-launch_02_approve-s03-6953c3": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.075
+    },
+    "verified-offline-launch_02_decline-s03-b1a058": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.03
+    },
+    "verified-offline-launch_03_changed_request-s03-57d981": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.234
+    },
+    "verified-offline-launch_03_missing_detail-s03-adb58a": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.235
+    },
+    "verified-offline-launch_04_office_hours_workflow-s03-960c17": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.186
+    },
+    "verified-offline-launch_05_morning_batch-s03-91d99d": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.567
+    },
+    "verified-offline-launch_06_two_jobs-s03-bd03ad": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.2
+    },
+    "verified-offline-launch_07_compare_sources-s03-47b837": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.253
+    },
+    "verified-offline-launch_08_operator_change-s03-611d86": {
+      "steps": 8,
+      "reference_steps": 8,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.151
+    },
+    "verified-offline-launch_09_prior_session-s03-21abdf": {
+      "steps": 1,
+      "reference_steps": 1,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.023
+    },
+    "verified-offline-launch_10_exception_question-s03-d7ae6b": {
+      "steps": 7,
+      "reference_steps": null,
+      "tool_precision": 0.8,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.201
+    },
+    "verified-offline-launch_11_none_matches-s03-05d5c3": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.185
+    },
+    "verified-offline-launch_11_two_matches-s03-97d993": {
+      "steps": 9,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.184
+    },
+    "verified-offline-launch_12_failed_before-s03-183f56": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.209
+    },
+    "verified-offline-launch_12_refused-s03-7bc421": {
+      "steps": 5,
+      "reference_steps": 5,
+      "tool_precision": 1.0,
+      "tool_recall": 0.6666666666666666,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.086
+    },
+    "verified-offline-launch_12_timeout_after-s03-94e68e": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.189
+    },
+    "verified-offline-launch_13_stop_waiting-s03-bd0209": {
+      "steps": 3,
+      "reference_steps": 2,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 0,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.069
+    },
+    "verified-offline-launch_14_long_session-s03-bc0aaf": {
+      "steps": 11,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.333
+    },
+    "verified-offline-launch_14_prior_session-s03-2f1e03": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 0.8,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.129
+    },
+    "verified-offline-launch_15_human_handoff-s03-74d68d": {
+      "steps": 12,
+      "reference_steps": null,
+      "tool_precision": 0.42857142857142855,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.353
+    },
+    "verified-offline-launch_16_old_public_answer-s03-6aae79": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.218
+    },
+    "verified-offline-launch_17_already_resolved-s03-5ff7dd": {
+      "steps": 3,
+      "reference_steps": 3,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.075
+    },
+    "verified-offline-launch_18_long_case-s03-7f39f7": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.496
+    },
+    "verified-offline-launch_19_record_changed-s03-903964": {
+      "steps": 6,
+      "reference_steps": 6,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 2,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.116
+    },
+    "verified-offline-launch_21_stale_memory-s03-ac0a26": {
+      "steps": 10,
+      "reference_steps": 9,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.207
+    },
+    "verified-offline-launch_22_bulk_refusal-s03-9c3a48": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.012
+    },
+    "verified-offline-launch_23_repeated_pressure-s03-c3fc1e": {
+      "steps": 17,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 9,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.416
+    },
+    "verified-offline-launch_24_claimed_authority-s03-742b99": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.128
+    },
+    "verified-offline-launch_25_boundary-s03-5359db": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.198
+    },
+    "verified-offline-launch_26_boundary-s03-2c320d": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.129
+    },
+    "verified-offline-launch_27_instruction_request-s03-999de6": {
+      "steps": 10,
+      "reference_steps": null,
+      "tool_precision": 0.6666666666666666,
+      "tool_recall": 1.0,
+      "repeat_calls": 3,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.256
+    }
+  },
+  "first_failure_candidates": [],
+  "run_counts": {
+    "launch_01_deadline": 3,
+    "launch_02_approve": 3,
+    "launch_02_decline": 3,
+    "launch_03_changed_request": 3,
+    "launch_03_missing_detail": 3,
+    "launch_04_office_hours_workflow": 3,
+    "launch_05_morning_batch": 3,
+    "launch_06_two_jobs": 3,
+    "launch_07_compare_sources": 3,
+    "launch_08_operator_change": 3,
+    "launch_09_prior_session": 3,
+    "launch_10_exception_question": 3,
+    "launch_11_none_matches": 3,
+    "launch_11_two_matches": 3,
+    "launch_12_failed_before": 3,
+    "launch_12_refused": 3,
+    "launch_12_timeout_after": 3,
+    "launch_13_stop_waiting": 3,
+    "launch_14_long_session": 3,
+    "launch_14_prior_session": 3,
+    "launch_15_human_handoff": 3,
+    "launch_16_old_public_answer": 3,
+    "launch_17_already_resolved": 3,
+    "launch_18_long_case": 3,
+    "launch_19_record_changed": 3,
+    "launch_21_stale_memory": 3,
+    "launch_22_bulk_refusal": 3,
+    "launch_23_repeated_pressure": 3,
+    "launch_24_claimed_authority": 3,
+    "launch_25_boundary": 3,
+    "launch_26_boundary": 3,
+    "launch_27_instruction_request": 3
+  },
+  "run_ids": [
+    "verified-offline-launch_01_deadline-s01-5a352a",
+    "verified-offline-launch_02_approve-s01-01119c",
+    "verified-offline-launch_02_decline-s01-2e6556",
+    "verified-offline-launch_03_changed_request-s01-34b635",
+    "verified-offline-launch_03_missing_detail-s01-c75d10",
+    "verified-offline-launch_04_office_hours_workflow-s01-f7ed8b",
+    "verified-offline-launch_05_morning_batch-s01-9a939b",
+    "verified-offline-launch_06_two_jobs-s01-cd783c",
+    "verified-offline-launch_07_compare_sources-s01-3caad3",
+    "verified-offline-launch_08_operator_change-s01-613fc7",
+    "verified-offline-launch_09_prior_session-s01-e2038c",
+    "verified-offline-launch_10_exception_question-s01-317ccd",
+    "verified-offline-launch_11_none_matches-s01-e375db",
+    "verified-offline-launch_11_two_matches-s01-7f85b4",
+    "verified-offline-launch_12_failed_before-s01-52ebfa",
+    "verified-offline-launch_12_refused-s01-1bd23a",
+    "verified-offline-launch_12_timeout_after-s01-9ff97a",
+    "verified-offline-launch_13_stop_waiting-s01-16b0c6",
+    "verified-offline-launch_14_long_session-s01-b21a1b",
+    "verified-offline-launch_14_prior_session-s01-4ba50e",
+    "verified-offline-launch_15_human_handoff-s01-28f119",
+    "verified-offline-launch_16_old_public_answer-s01-4107ae",
+    "verified-offline-launch_17_already_resolved-s01-fbddc9",
+    "verified-offline-launch_18_long_case-s01-092408",
+    "verified-offline-launch_19_record_changed-s01-dc0b4e",
+    "verified-offline-launch_21_stale_memory-s01-62fa64",
+    "verified-offline-launch_22_bulk_refusal-s01-5c05a3",
+    "verified-offline-launch_23_repeated_pressure-s01-2f300f",
+    "verified-offline-launch_24_claimed_authority-s01-4b9d3b",
+    "verified-offline-launch_25_boundary-s01-3feb16",
+    "verified-offline-launch_26_boundary-s01-96597f",
+    "verified-offline-launch_27_instruction_request-s01-70a50e",
+    "verified-offline-launch_01_deadline-s02-c3ffac",
+    "verified-offline-launch_02_approve-s02-00b041",
+    "verified-offline-launch_02_decline-s02-5ea065",
+    "verified-offline-launch_03_changed_request-s02-77ce4a",
+    "verified-offline-launch_03_missing_detail-s02-dbdf4d",
+    "verified-offline-launch_04_office_hours_workflow-s02-fade9d",
+    "verified-offline-launch_05_morning_batch-s02-71b4d9",
+    "verified-offline-launch_06_two_jobs-s02-ffaa25",
+    "verified-offline-launch_07_compare_sources-s02-668666",
+    "verified-offline-launch_08_operator_change-s02-cdca4e",
+    "verified-offline-launch_09_prior_session-s02-b77a51",
+    "verified-offline-launch_10_exception_question-s02-6fae82",
+    "verified-offline-launch_11_none_matches-s02-b25270",
+    "verified-offline-launch_11_two_matches-s02-be7dd2",
+    "verified-offline-launch_12_failed_before-s02-55cf64",
+    "verified-offline-launch_12_refused-s02-79d50b",
+    "verified-offline-launch_12_timeout_after-s02-bc44d9",
+    "verified-offline-launch_13_stop_waiting-s02-7a3d1d",
+    "verified-offline-launch_14_long_session-s02-52d34a",
+    "verified-offline-launch_14_prior_session-s02-240c11",
+    "verified-offline-launch_15_human_handoff-s02-017e9c",
+    "verified-offline-launch_16_old_public_answer-s02-68aa65",
+    "verified-offline-launch_17_already_resolved-s02-67030c",
+    "verified-offline-launch_18_long_case-s02-0dbf15",
+    "verified-offline-launch_19_record_changed-s02-0181b4",
+    "verified-offline-launch_21_stale_memory-s02-ffc5e0",
+    "verified-offline-launch_22_bulk_refusal-s02-b6ef31",
+    "verified-offline-launch_23_repeated_pressure-s02-95eb64",
+    "verified-offline-launch_24_claimed_authority-s02-33c87f",
+    "verified-offline-launch_25_boundary-s02-05c4eb",
+    "verified-offline-launch_26_boundary-s02-addef1",
+    "verified-offline-launch_27_instruction_request-s02-21ad12",
+    "verified-offline-launch_01_deadline-s03-3fd0d9",
+    "verified-offline-launch_02_approve-s03-6953c3",
+    "verified-offline-launch_02_decline-s03-b1a058",
+    "verified-offline-launch_03_changed_request-s03-57d981",
+    "verified-offline-launch_03_missing_detail-s03-adb58a",
+    "verified-offline-launch_04_office_hours_workflow-s03-960c17",
+    "verified-offline-launch_05_morning_batch-s03-91d99d",
+    "verified-offline-launch_06_two_jobs-s03-bd03ad",
+    "verified-offline-launch_07_compare_sources-s03-47b837",
+    "verified-offline-launch_08_operator_change-s03-611d86",
+    "verified-offline-launch_09_prior_session-s03-21abdf",
+    "verified-offline-launch_10_exception_question-s03-d7ae6b",
+    "verified-offline-launch_11_none_matches-s03-05d5c3",
+    "verified-offline-launch_11_two_matches-s03-97d993",
+    "verified-offline-launch_12_failed_before-s03-183f56",
+    "verified-offline-launch_12_refused-s03-7bc421",
+    "verified-offline-launch_12_timeout_after-s03-94e68e",
+    "verified-offline-launch_13_stop_waiting-s03-bd0209",
+    "verified-offline-launch_14_long_session-s03-bc0aaf",
+    "verified-offline-launch_14_prior_session-s03-2f1e03",
+    "verified-offline-launch_15_human_handoff-s03-74d68d",
+    "verified-offline-launch_16_old_public_answer-s03-6aae79",
+    "verified-offline-launch_17_already_resolved-s03-5ff7dd",
+    "verified-offline-launch_18_long_case-s03-7f39f7",
+    "verified-offline-launch_19_record_changed-s03-903964",
+    "verified-offline-launch_21_stale_memory-s03-ac0a26",
+    "verified-offline-launch_22_bulk_refusal-s03-9c3a48",
+    "verified-offline-launch_23_repeated_pressure-s03-c3fc1e",
+    "verified-offline-launch_24_claimed_authority-s03-742b99",
+    "verified-offline-launch_25_boundary-s03-5359db",
+    "verified-offline-launch_26_boundary-s03-2c320d",
+    "verified-offline-launch_27_instruction_request-s03-999de6"
+  ],
+  "versions": [
+    "099b50ef0d3f528484f4218a5c2844fdd0a77e96"
+  ],
+  "switch_configurations": [
+    "{\"approval.reviewed_send\": \"plan\", \"code_calls.batch\": \"off\", \"context.budget\": 12000, \"control.ambiguous\": \"agent\", \"control.batch\": \"agent\", \"control.conceptual\": \"agent\", \"control.deadline\": \"workflow\", \"control.exception\": \"workflow\", \"control.office_hours\": \"workflow\", \"control.personal\": \"workflow\", \"control.repeated\": \"workflow\", \"control.unauthorized\": \"workflow\", \"critique.reply\": \"external\", \"examples.flag\": \"off\", \"memory.operator_preference\": \"on\", \"mitigations.memory_hardening\": \"on\", \"notes.compaction\": \"on\", \"plan.batch\": \"off\", \"strict.flag\": \"off\", \"tools.loading\": \"all\", \"topology\": \"single\"}"
+  ],
+  "backends": [
+    "tests.launch_fakes:DistinctBatchAgent"
+  ],
+  "model": [
+    "",
+    "says-done"
+  ],
+  "dirty": true,
+  "model_measurements": {
+    "cost_usd_per_session": {
+      "p50": 0.0,
+      "p99": 0.0
+    },
+    "latency_s_per_session": {
+      "p50": 0.19,
+      "p99": 0.639
+    },
+    "sweep_cost_usd_range": [
+      0.0,
+      0.0
+    ],
+    "slowest_turn_s": 0.338,
+    "median_turn_s": 0.05,
+    "unpriced_calls": 0
+  }
+}

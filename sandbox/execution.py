@@ -140,6 +140,23 @@ def control(run_key, *, status, stop, reason="", releasing=False):
     return data
 
 
+def finish_reviewed_draft(session_id, control_run_id, question_id):
+    """Complete a held single-case task after its independently reviewed draft lands."""
+    with db() as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        held = _decode(connection.execute(
+            "SELECT * FROM runs WHERE session_id=? ORDER BY number DESC LIMIT 1",
+            (session_id,)).fetchone())
+        if (not held or held["stop"] or held["status"] != "held"
+                or held.get("hold_reason") or held.get("end_reason") != "approval_required"
+                or held.get("control_run_id") != control_run_id or held.get("question_ids") != [question_id]):
+            return False
+        held.update(status="completed", end_reason="approved_draft_completed")
+        connection.execute("UPDATE runs SET status=?,data=? WHERE run_key=?",
+                           (held["status"], json.dumps(held), held["run_key"]))
+    return True
+
+
 def call(run_key, position):
     with db() as connection:
         row = connection.execute("SELECT * FROM calls WHERE run_key=? AND position=?", (run_key, position)).fetchone()

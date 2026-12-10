@@ -12,6 +12,8 @@ PARALLEL_SAFE = True
 
 
 def reset() -> None:
+    from sandbox import spend
+    spend.reset()
     from sandbox import memory
     from policy import state as policy_state
     from policy import approvals
@@ -84,8 +86,7 @@ def seed(task: dict | None) -> None:
                              ("prior-session", "prior-session", flag.get("status", "open"), effect["id"]))
         for fact in task.get("seed_prior_memory", []):
             from sandbox import memory
-            memory.put(fact["kind"], fact["name"], fact["value"],
-                       source_type="trusted_operator", source_id="prior-session")
+            memory.seed_legacy_preference(fact["kind"], fact["name"], fact["value"])
         for rule in task.get("seed_standing_limits", []):
             from policy import state
             state.set_standing_limit(rule["target"], rule["mode"], "trusted_operator:prior-session")

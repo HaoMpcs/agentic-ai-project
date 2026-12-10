@@ -2,6 +2,10 @@
 {% block title %}Queue{% endblock %}
 {% block content %}
 <h1>Queue</h1>
+{% if alerts %}
+  <h2>Operational alerts</h2>
+  {% for alert in alerts %}<p class="error">{{ alert.summary }} {{ alert.first_action }}</p>{% endfor %}
+{% endif %}
 <h2>Waiting in the sandbox</h2>
 {% if item_error %}<p class="error">{{ item_error }}</p>{% endif %}
 {% if items %}

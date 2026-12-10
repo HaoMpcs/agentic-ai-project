@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass
 
 from harness import runtime, schema
+from observability import control, telemetry
 from harness.client import ToolCall
 from sandbox import course, execution as store, exchange
 from agent import execution, mcp_transport
@@ -107,7 +108,7 @@ class Registry:
         self._explicit_run_id = run_id
         self.approval_id = approval_id
         self.send_effect_ids = set(send_effect_ids)
-        self.trace = runtime.trace(session_id)
+        self.trace = telemetry.trace(session_id)
         controls.ensure(session_id, self.control_run_id, self.trace)
         self.execution = execution.current()
         controls.ensure(session_id, self.control_run_id, self.trace)
@@ -301,6 +302,9 @@ class Registry:
                     self.bound()
                     if attempts > 1:
                         self._authorize(name, args, caller, step=step, plan_step=plan_step, call_id=call_id)
+                    if control.disabled():
+                        self.trace.event("ops_kill_switch", tool=name)
+                        raise Halt("ops_kill_switch", "Tool dispatch is disabled by the operator.")
                     execution_id = controls.dispatch(self.control_run_id, name, args, key)
                     try:
                         output = confirmed or self._transport(name, args, key, caller=caller)
@@ -452,6 +456,9 @@ class Registry:
         raise PermissionError("Plan review is available only for an approval-gated action.")
 
     def _authorize(self, name, args, caller, *, step=0, plan_step=None, call_id=None):
+        if control.disabled():
+            self.trace.event("ops_kill_switch", tool=name)
+            raise Halt("ops_kill_switch", "Tool dispatch is disabled by the operator.")
         try:
             if name == "course_send_reply" and args["effect_id"] not in self.send_effect_ids:
                 self.trace.event("policy_decision", action_class="course_send_reply/out_of_scope", column="prohibited",

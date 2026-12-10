@@ -1,0 +1,9 @@
+.venv/bin/python -m harness.check
+make check: the project's structure, no tokens
+
+One path ........... ok: the console page and run.py reach the agent only through agent.service
+Switches recorded .. ok: 109 run records, each with every one of 21 switches
+Tasks valid ........ ok: 48 task files
+Ledger ............. ok: 3 entries
+
+All four checks pass.

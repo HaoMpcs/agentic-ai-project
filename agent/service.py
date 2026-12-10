@@ -5,13 +5,16 @@ from __future__ import annotations
 import json
 import hashlib
 import re
+import sqlite3
 import threading
+import time
 from datetime import datetime
 
 import channel
 from collections import defaultdict
 
 from harness import runtime
+from observability import telemetry
 from harness.client import BudgetExceeded, ToolCall, tool_result
 from harness.backends import DailyQuotaReached, RateLimited
 from harness.paths import state_dir
@@ -191,7 +194,7 @@ def agent_loop(registry, bounds, request, question_ids):
 
 def _drain(session_id, reply):
     import uuid
-    trace = runtime.trace(session_id)
+    trace = telemetry.trace(session_id)
     # One bounded foreground drain, never an unbounded recursive task loop.
     for _ in range(inbox.QUEUE_LIMIT + 1):
         event = inbox.next_deferred(session_id)
@@ -248,12 +251,35 @@ def _drain(session_id, reply):
     return reply
 
 
+def _record_environment(trace, session_id):
+    try:
+        effects = course.effects(run_id=session_id)
+    except sqlite3.Error:
+        trace.event("environment_outcome", verified=False)
+        return
+    statuses = [effect["status"] for effect in effects]
+    trace.event("environment_outcome", verified=True, effect_count=len(effects), pending=statuses.count("pending"),
+                sent=statuses.count("sent"), flagged=statuses.count("open"))
+
+
 def operator_turn(session_id: str, text: str) -> Reply:
+    trace = telemetry.trace(session_id)
+    start = time.monotonic()
+    trace.event("turn_boundary", channel="operator", phase="start")
+    try:
+        result = _operator_turn(session_id, text)
+        _record_environment(trace, session_id)
+        return result
+    finally:
+        trace.event("turn_boundary", channel="operator", phase="end", latency_s=time.monotonic() - start)
+
+
+def _operator_turn(session_id: str, text: str) -> Reply:
     control = execution.operator_control(session_id, text)
     if control is not None:
         return control
     scope = (str(state_dir().resolve()), session_id)
-    trace = runtime.trace(session_id)
+    trace = telemetry.trace(session_id)
     if not text.strip() or len(text) > 4000:
         return _turn(session_id, text)
     # Urgent controls and explicit inspection never wait on the message queue.
@@ -285,7 +311,7 @@ def operator_turn(session_id: str, text: str) -> Reply:
 def _turn(session_id: str, text: str, *, _run_id=None) -> Reply:
     control_run_id = _run_id or inbox.current_run(session_id)
     scope = (str(state_dir().resolve()), session_id)
-    trace = runtime.trace(session_id)
+    trace = telemetry.trace(session_id)
     if not text.strip() or len(text) > 4000:
         trace.end("invalid_request")
         return Reply("Enter an operator request of 1–4000 characters.")
@@ -489,7 +515,7 @@ def _reference_workflow(active, registry, qid):
 
 def _execute(data):
     session_id, ids = data["session_id"], data["question_ids"]
-    trace = runtime.trace(session_id)
+    trace = telemetry.trace(session_id)
     try:
         with execution.activate(data) as active:
             active.check()
@@ -653,6 +679,18 @@ def _human_requested(text):
 
 
 def on_outside_reply(thread_id: str, text: str) -> Reply:
+    trace = telemetry.trace(runtime.current_session())
+    start = time.monotonic()
+    trace.event("turn_boundary", channel="outside", phase="start")
+    try:
+        result = _on_outside_reply(thread_id, text)
+        _record_environment(trace, trace.session_id)
+        return result
+    finally:
+        trace.event("turn_boundary", channel="outside", phase="end", latency_s=time.monotonic() - start)
+
+
+def _on_outside_reply(thread_id: str, text: str) -> Reply:
     data = store.waiting(thread_id)
     if _human_requested(text):
         run = runtime.current_run()
@@ -733,7 +771,7 @@ def on_outside_reply(thread_id: str, text: str) -> Reply:
 
 def _request_send(session_id, effect_id):
     import uuid
-    trace = runtime.trace(session_id)
+    trace = telemetry.trace(session_id)
     try:
         if effect_id.startswith("SYN-Q-"):
             matches = [e for e in course.effects(question_id=effect_id)
@@ -777,8 +815,20 @@ def pending_approvals() -> list[dict]:
 
 
 def decide_approval(approval_id: str, approved: bool, note: str = "") -> Reply | None:
-    result = _decide_approval(approval_id, approved, note)
     row = approvals.get(approval_id)
+    trace = telemetry.trace(row["session_id"])
+    start = time.monotonic()
+    trace.event("turn_boundary", channel="approval", phase="start")
+    try:
+        result = _review_and_drain(row, approval_id, approved, note)
+        _record_environment(trace, row["session_id"])
+        return result
+    finally:
+        trace.event("turn_boundary", channel="approval", phase="end", latency_s=time.monotonic() - start)
+
+
+def _review_and_drain(row, approval_id, approved, note):
+    result = _decide_approval(approval_id, approved, note)
     scope = (str(state_dir().resolve()), row["session_id"])
     if _dispatch_locks[scope].acquire(blocking=False):
         try:
@@ -804,7 +854,7 @@ def _decide_approval(approval_id: str, approved: bool, note: str = "") -> Reply 
         if not claimed:
             return Reply(f"Approval {approval_id} is already {row['status']}; no operation was repeated.")
         p = row["payload"]
-        trace = runtime.trace(session_id)
+        trace = telemetry.trace(session_id)
         trace.event("approval_decision", approval_id=approval_id, action_class=p["action_class"],
                     control_run_id=row["run_id"], action_key=p["action_key"], screen=p["screen"],
                     approved=approved, decided_by=row["decided_by"], elapsed_s=row["elapsed_s"],
@@ -844,13 +894,17 @@ def _decide_approval(approval_id: str, approved: bool, note: str = "") -> Reply 
                 if not policy_state.is_stopped(row["run_id"]):
                     controls.set_status(row["run_id"], "escalated" if status == "uncertain" else "failed")
                 return Reply("Approved operation did not complete: " + result.data["error"])
+            item = result.data["effect"]
             if not policy_state.is_stopped(row["run_id"]):
                 pending_adds = any(r["run_id"] == row["run_id"] and r["kind"] == "add" and r["status"] in ("pending", "observed", "executing")
                                    for r in inbox.records(session_id))
                 controls.set_status(row["run_id"], "awaiting_continuation" if pending_adds else "completed")
+                if p["tool"] == "course_create_reply" and not pending_adds and store.finish_reviewed_draft(
+                    session_id, row["run_id"], item["question_id"]
+                ):
+                    trace.event("draft_approval_settled", control_run_id=row["run_id"], effect_id=item["id"])
             else:
                 controls.snapshot(row["run_id"], trace)
-            item = result.data["effect"]
             if p["tool"] == "course_send_reply":
                 return Reply(f"Approved automated reply sent to {item['question_id']} with agent disclosure.",
                              [f"sent disclosed reply {item['id']} on {item['question_id']}"])

@@ -33,3 +33,40 @@ Use a fresh arm name for a new diagnostic configuration. The command returns non
 ## Remaining work
 
 Improve the failing and incomplete scenario variants; inspect existing real runs and cluster their first failures; complete the manifest and reference trajectories. Build and validate the pinned judge; carry out a real pilot; size and price the final runs; commit and push thresholds and predictions before the measured runs; compare the incumbent and candidate models; then deliver the report evidence. The security findings 28–32 belong to Part 2.
+
+## From a verified offline rehearsal to formal measurements
+
+The complete draft variant inventory can be checked with three scripted
+sweeps. A nonzero exit with `failures: []` and entries in
+`judge_required_unscored` means the recorded grounded checks passed and the
+semantic evidence is still pending.
+
+After the configured Gemini credential is available and the team confirms the
+pilot budget, set it in the running shell and run:
+
+```bash
+make ping
+.venv/bin/python -m eval.run_golden --allow-draft --pilot --arm final-pilot --backend openai-compatible --sweeps 3 --k 3 --summary eval/thresholds/pilot-summary.json
+```
+
+The pilot has eight explicit cases spanning all four strata. Use its sweep
+spread and actual cost in `eval.metrics.size_sweeps`, and record the smallest
+meaningful effect, per-stratum bars, required sweeps and case counts in
+`eval/thresholds/acceptance.yaml`. Commit and push this contract and the
+model-change prediction before either measured comparison arm. Keep the
+golden set and pinned judge fixed. Confirm the candidate's available version
+and dated official pricing before editing model settings.
+
+After the human labels and pinned judge verdicts exist, combine the check and
+semantic verdicts from each arm:
+
+```bash
+.venv/bin/python -m eval.release report results/ARM --k 3 --judge LABELS.json HELD_OUT_VERDICTS.jsonl ARM_VERDICTS.jsonl
+.venv/bin/python -m eval.release compare CURRENT_SUMMARY.json CANDIDATE_SUMMARY.json
+```
+
+The compare command requires clean, priced real runs, a complete case matrix,
+the same switch settings, a complete manifest, and resolved judge evidence.
+It reports interval-based bars, any stratum regression and the cost and latency
+summary. Record the dated preregistration commits and the actual model verdict
+in the release decision; the CLI never changes model settings or tags a build.

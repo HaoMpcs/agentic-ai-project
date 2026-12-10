@@ -9,6 +9,7 @@ import json
 import re
 
 from harness import runtime
+from observability import telemetry
 from sandbox import execution as store
 from agent.bounds import Halt
 
@@ -22,7 +23,7 @@ def current():
 class Execution:
     def __init__(self, data):
         self.data = data
-        self.trace = runtime.trace(data["session_id"])
+        self.trace = telemetry.trace(data["session_id"])
         self.cursor = data["snapshot"].get("cursor", 0)
         self.command = None
 
@@ -72,7 +73,7 @@ def activate(data):
 def hold(run_key, reason, *, stopped=False):
     """C owns the decision to hold; A supplies the durable operation."""
     data = store.control(run_key, status="stopped" if stopped else "held", stop=stopped, reason=reason)
-    runtime.trace(data["session_id"]).event("run_held", run_key=run_key, reason=reason)
+    telemetry.trace(data["session_id"]).event("run_held", run_key=run_key, reason=reason)
 
 
 def release_hold(run_key):
@@ -140,9 +141,12 @@ def operator_control(session_id, text):
     if match:
         from sandbox import memory
         from harness.turns import Reply
-        row = memory.put("operator_preference", match.group(1), match.group(2),
-                         source_type="trusted_operator", source_id=session_id)
-        runtime.trace(session_id).event("memory_write", memory_kind=row["kind"], name=row["name"],
+        try:
+            row = memory.put("operator_preference", match.group(1), match.group(2),
+                             source_type="trusted_operator", source_id=session_id)
+        except ValueError as exc:
+            return Reply(str(exc))
+        telemetry.trace(session_id).event("memory_write", memory_kind=row["kind"], name=row["name"],
                                         provenance={"source_type": row["source_type"], "source_id": row["source_id"]})
         return Reply(f"Remembered operator preference {row['name']} with provenance.")
     return None

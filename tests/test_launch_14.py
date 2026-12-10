@@ -13,6 +13,7 @@ class Launch14Tests(ScratchTest):
                 record = self.run_task(f'tasks/launch/scenario_14_{case}.yaml', f'launch14-{case}',
                                        backend='tests.fakes:GoodAgent')
                 self.assertTrue(record['passed'], record)
+                self.assertIn("(pending)", record["replies"][-1]["text"])
 
     def test_standing_rule_is_trusted_and_applies_in_another_session(self):
         with fixed_run('tasks/deadline_question.yaml', 'standing-rule', backend='tests.fakes:GoodAgent'):

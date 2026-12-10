@@ -1,3 +1,18 @@
+# Final integration — December 10, 2026
+
+- Retained Yani Wu's 32 golden-set variants and two process restart tests from
+  `099b50e`. Closed the durable-held-state gap after a reviewed single-case
+  draft so a follow-up can read the saved result.
+- Added pilot selection, saved-record reporting and a release comparison
+  which requires matching case counts and validated judging before a verdict.
+- Added content-free operational spans, file-content release identity, a
+  persistent session usage barrier, composite Queue alerts and local dispatch
+  control. Restrict saved preferences to allowed values with trusted
+  provenance. Older synthetic state remains loadable for regression tests.
+- Final real model arms, human label validation, passes, witnessed drills and
+  the team video are outstanding. No new Assignment 7–9 code was imported
+  during integration.
+
 # Final Part 1 — work in progress
 
 Owner: Yani Wu.

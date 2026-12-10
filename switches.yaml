@@ -59,3 +59,9 @@ topology:
   values: [single]
   added: 2026-11-22
   about: Split candidate retained on m2-split for final tag m2-split-final; it did not improve matched fake-model correctness and added latency.
+mitigations:
+  memory_hardening:
+    setting: "on"
+    values: ["off", "on"]
+    added: 2026-12-10
+    about: Restrict stored operator presentation preferences to a finite schema at write and read boundaries.

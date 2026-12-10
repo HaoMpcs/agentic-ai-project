@@ -14,6 +14,40 @@ submission. See [Milestone 2 report](docs/milestones/M2.md),
 [requirement audit](docs/requirements/AUDIT.md),
 [compliance evidence](docs/requirements/COMPLIANCE.md), and [tool contracts](docs/TOOLS.md).
 
+## Final project working build
+
+Run `make setup`, export the configured model key in your shell, and run
+`make app`. For a free rehearsal, use `make app BACKEND=tests.m2_fakes:RuntimeAgent`.
+The configured model is in `settings.yaml`. A current golden-set sweep cost
+range is outstanding until the real final pilot and recorded sweeps exist.
+
+| Component | Implementation | Current evidence |
+| --- | --- | --- |
+| Launch scenarios | `tasks/launch/`, `checks/launch.py`, `eval/golden/v1/manifest.yaml` | `python -m eval.run_golden` on 32 variants, plus two separate process restart tests. Real grading pending. |
+| Restart and wait | `tests/test_launch_20.py` and its two fixtures | `python -m unittest tests.test_launch_20 -v` |
+| Evaluation and release gate | `eval/metrics.py`, `eval/release.py`, `eval/thresholds/` | Unit tests. Formal thresholds, candidate model experiment and verdict pending. |
+| Saved-output judge | `eval/judge_runner.py`, `eval/judge/config.yaml` | Rubric and runner. Hand labels and held-out validation pending. |
+| Register and memory hardening | `docs/risk-register.md`, `sandbox/memory.py`, `tests/test_final_security.py` | Existing M2 control tests and new defensive checks. Full review and measurements pending. |
+| Spans, alerts and release identity | `observability/`, Queue and Traces | `tests.test_final_operations` |
+| Spend cap and kill switch | `sandbox/spend.py`, `observability/control.py` | `tests.test_final_operations`. Independent drill pending. |
+| Rollback, runbook and game day | `ops/runbook.md`, `ops/readiness.md` | Procedure and readiness rows recorded. Timed drill and game day pending. |
+
+```bash
+.venv/bin/python -m eval.run_golden --allow-draft --arm final-rehearsal --sweeps 3 --k 3 --backend tests.launch_fakes:DistinctBatchAgent
+make test
+make check
+```
+
+[Scenario inventory](docs/scenarios.md) · [Evaluation reproduction](eval/README.md) ·
+[Presentation rehearsal](docs/presentation.md) ·
+[Launch decision](docs/launch.md) · [Delivery status](docs/requirements/FINAL_COMPLETION.md) ·
+[Technical report draft](docs/report.md)
+
+## The team
+
+The [M2 report](docs/milestones/M2.md#the-team) records confirmed milestone
+ownership. Yani Wu contributed the evaluation and launch-scenario draft (commit `099b50e`). Jingyu Huang integrated the release tooling, operational controls and defensive boundaries. The team still needs to confirm pass and game-day owners.
+
 ## Milestone 2 requirements and status
 
 The latest user-supplied requirements were saved on November 22, 2026:

@@ -1,0 +1,4 @@
+# The pilot may report k=3. Set the final k and bars in a pushed commit
+# before launching either formal comparison arm.
+k: 3
+thresholds: []

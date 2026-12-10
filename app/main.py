@@ -36,6 +36,7 @@ from app import product, templates
 from harness import records, runtime, turns
 from harness.paths import results_dir, traces_dir
 from harness.trace import SessionTrace, read_trace
+from observability.telemetry import alerts as operational_alerts
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,120}$")
 CONSOLE_LINES = ("operator", "reply", "progress", "outside", "error", "approval")
@@ -139,7 +140,7 @@ def queue(request: Request):
     except Exception as exc:
         approval_error = _agent_error(exc)
     waiting = [t for t in channel.threads() if t["waiting_for_outside"]]
-    return page(request, "queue.html", items=items, item_error=item_error, waiting=waiting,
+    return page(request, "queue.html", alerts=operational_alerts(traces_dir().glob("*.spans.jsonl")), items=items, item_error=item_error, waiting=waiting,
                 approvals=approvals, approval_error=approval_error)
 
 
@@ -216,7 +217,8 @@ def traces(request: Request):
                                "link": f"/traces/run/{prefix}{folder.name}/{r['run_id']}"})
     runs.sort(key=lambda r: str(r["started"]), reverse=True)
     sessions = sorted(({"id": p.stem, "lines": sum(1 for _ in p.open()), "modified": time.strftime(
-        "%Y-%m-%d %H:%M", time.localtime(p.stat().st_mtime))} for p in traces_dir().glob("*.jsonl")),
+        "%Y-%m-%d %H:%M", time.localtime(p.stat().st_mtime))} for p in traces_dir().glob("*.jsonl")
+         if not p.name.endswith(".spans.jsonl")),
         key=lambda s: s["modified"], reverse=True)
     return page(request, "traces.html", runs=runs[:300], more=max(0, len(runs) - 300), sessions=sessions)
 
@@ -246,7 +248,8 @@ def _run_page(request: Request, folder: Path, run_id: str):
         raise HTTPException(404, "no such run")
     record = json.loads(record_path.read_text())
     return page(request, "trace.html", title=f"Run {run_id}", record=json.dumps(record, indent=2),
-                lines=_lines(trace_path) if trace_path.exists() else [])
+                lines=_lines(trace_path) if trace_path.exists() else [],
+                spans=_optional_lines(folder / f"{run_id}.spans.jsonl"))
 
 
 @app.get("/traces/session/{session_id}", response_class=HTMLResponse)
@@ -254,4 +257,9 @@ def trace_session(request: Request, session_id: str):
     path = traces_dir() / f"{_safe(session_id)}.jsonl"
     if not path.exists():
         raise HTTPException(404, "no such session")
-    return page(request, "trace.html", title=f"Session {session_id}", record=None, lines=_lines(path))
+    return page(request, "trace.html", title=f"Session {session_id}", record=None, lines=_lines(path),
+                spans=_optional_lines(path.with_suffix(".spans.jsonl")))
+
+
+def _optional_lines(path):
+    return _lines(path) if path.is_file() else []

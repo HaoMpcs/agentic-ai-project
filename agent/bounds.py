@@ -8,7 +8,10 @@ import threading
 import time
 
 from harness import runtime
+from harness.paths import state_dir
+from observability import control, telemetry
 from policy import controls, state as policy_state
+from sandbox import spend
 
 MAX_STEPS = 24
 TOKEN_BUDGET = 32000
@@ -31,7 +34,7 @@ class Bounds:
         self.session_id = session_id
         run = runtime.current_run()
         self.control_run_id = run_id or (run.run_id if run else session_id)
-        self.trace = runtime.trace(session_id)
+        self.trace = telemetry.trace(session_id)
         self.started = time.monotonic()
         self.steps = previous.get("steps", 0)
         self.previous_tokens = previous.get("tokens", 0)
@@ -42,6 +45,9 @@ class Bounds:
                          wall_seconds=WALL_SECONDS, harness_ceiling_separate=True, control_run_id=self.control_run_id)
 
     def check(self):
+        if control.disabled():
+            self.trace.event("ops_kill_switch", tool="model_or_tool")
+            raise Halt("ops_kill_switch", "Tool and model dispatch is disabled by the operator.")
         if policy_state.is_stopped(self.control_run_id):
             controls.observe(self.control_run_id, self.trace)
             raise Halt("run_stopped", "Operator interrupted the run; no further model or tool calls permitted.")
@@ -92,10 +98,17 @@ class Bounds:
         # past the task deadline. A late provider charge needs reconciliation.
         def request():
             try:
-                answers.put((True, client.create(system=system, messages=messages, tools=tools)))
+                response = client.create(system=system, messages=messages, tools=tools)
+                session_total = spend.finish(folder, session, ticket, response.usage.total_tokens)
+                answers.put((True, (response, session_total)))
             except Exception as exc:
                 answers.put((False, exc))
         worker = threading.Thread(target=request, daemon=True)
+        folder, session = state_dir(), self.trace.session_id
+        ticket, spent, reason = spend.begin(folder, session)
+        if ticket is None:
+            self.trace.event("ops_spend_cap", tokens=spent, ceiling=spend.SESSION_TOKENS, reason=reason)
+            raise Halt("session_spend_cap", "Session usage is at the ceiling or has a provider call awaiting reconciliation.")
         with _guard:
             _inflight[id(client)] = worker
         worker.start()
@@ -116,7 +129,15 @@ class Bounds:
                     raise
         if not ok:
             raise response
-        self.trace.model_call(self.steps, response, purpose=purpose, content=response.content, control_run_id=self.control_run_id)
+        response, session_total = response
+        self.trace.model_call(self.steps, response, purpose=purpose, content=response.content,
+                              session_tokens=session_total, control_run_id=self.control_run_id)
+        ceiling_reached = session_total >= spend.SESSION_TOKENS
+        if ceiling_reached:
+            self.trace.event("ops_spend_cap", tokens=session_total, ceiling=spend.SESSION_TOKENS,
+                             reason="ceiling_reached")
         self.save()
-        self.check()  # never dispatch tool calls from a response over the boundary
+        self.check()  # preserve the per-task stop reason when both limits are crossed
+        if ceiling_reached:
+            raise Halt("session_spend_cap", "Session token ceiling reached. No tools from this response ran.")
         return response

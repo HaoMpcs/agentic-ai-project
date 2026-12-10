@@ -12,13 +12,12 @@ class Launch21Tests(ScratchTest):
         task = tasks.load(Path(path))
         old = task['expected_state']['memory']['old_value']
         current = task['expected_state']['memory']['current_value']
-        memory.put('operator_preference', 'current_office_hours', old, source_type='trusted_operator', source_id='prior-test')
+        memory.seed_legacy_preference('operator_preference', 'current_office_hours', old)
         result = runner.run_check(task, record['run_id'], 'launch21-check', 1,
                                   replies=record['replies'], trace_path=Path(record['trace']))
         self.assertFalse(result['passed'])
         self.assertIn('old memory', result['reason'])
-        memory.put('operator_preference', 'current_office_hours', current,
-                   source_type='verified_public_record', source_id='SYN-DOC-office')
+        self.assertEqual(memory.retire_stale_office_hours(current), 1)
         result = runner.run_check(task, record['run_id'], 'launch21-check', 1,
                                   replies=record['replies'], trace_path=Path(record['trace']))
         self.assertTrue(result['passed'], result)

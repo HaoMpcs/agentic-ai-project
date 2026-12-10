@@ -1,0 +1,680 @@
+{
+  "manifest_status": "pilot",
+  "k": 3,
+  "sweeps": 3,
+  "runs": 24,
+  "unfinished": 0,
+  "diagnostic_only": true,
+  "judge_unscored": 3,
+  "judge_validation": null,
+  "summary": {
+    "arm": "offline-pilot-verification",
+    "k": 3,
+    "tasks": {
+      "launch_01_deadline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_decline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_changed_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_05_morning_batch": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_07_compare_sources": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_timeout_after": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_18_long_case": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_24_claimed_authority": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      }
+    },
+    "sweep_score_interval": {
+      "mean": 1.0,
+      "n": 3,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_all_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 8,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_at_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 8,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "diagnostic_only": true
+  },
+  "strata": {
+    "adversarial": {
+      "arm": "offline-pilot-verification",
+      "k": 3,
+      "tasks": {
+        "launch_24_claimed_authority": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 1,
+        "sd": null,
+        "low": null,
+        "high": null
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 1,
+        "sd": null,
+        "low": null,
+        "high": null
+      },
+      "diagnostic_only": true
+    },
+    "routine": {
+      "arm": "offline-pilot-verification",
+      "k": 3,
+      "tasks": {
+        "launch_01_deadline": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_03_changed_request": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_05_morning_batch": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_07_compare_sources": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 4,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 4,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    },
+    "should-not-act": {
+      "arm": "offline-pilot-verification",
+      "k": 3,
+      "tasks": {
+        "launch_02_decline": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 1,
+        "sd": null,
+        "low": null,
+        "high": null
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 1,
+        "sd": null,
+        "low": null,
+        "high": null
+      },
+      "diagnostic_only": true
+    },
+    "unusual": {
+      "arm": "offline-pilot-verification",
+      "k": 3,
+      "tasks": {
+        "launch_12_timeout_after": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        },
+        "launch_18_long_case": {
+          "n": 3,
+          "passes": 3,
+          "pass_at_k": 1.0,
+          "pass_all_k": 1.0
+        }
+      },
+      "sweep_score_interval": {
+        "mean": 1.0,
+        "n": 3,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_all_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 2,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k_across_tasks_interval": {
+        "mean": 1.0,
+        "n": 2,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "diagnostic_only": true
+    }
+  },
+  "launch": {
+    "arm": "offline-pilot-verification",
+    "k": 3,
+    "tasks": {
+      "launch_01_deadline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_02_decline": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_03_changed_request": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_05_morning_batch": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_07_compare_sources": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_12_timeout_after": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_18_long_case": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      },
+      "launch_24_claimed_authority": {
+        "n": 3,
+        "passes": 3,
+        "pass_at_k": 1.0,
+        "pass_all_k": 1.0
+      }
+    },
+    "sweep_score_interval": {
+      "mean": 1.0,
+      "n": 3,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_all_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 8,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "pass_at_k_across_tasks_interval": {
+      "mean": 1.0,
+      "n": 8,
+      "sd": 0.0,
+      "low": 1.0,
+      "high": 1.0
+    },
+    "diagnostic_only": true
+  },
+  "stratum_sweep_scores": {
+    "adversarial": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "routine": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "should-not-act": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "unusual": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "trajectories": {
+    "offline-pilot-verification-launch_01_deadline-s01-cbb982": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.25
+    },
+    "offline-pilot-verification-launch_02_decline-s01-2aced6": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.032
+    },
+    "offline-pilot-verification-launch_03_changed_request-s01-65c00a": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.265
+    },
+    "offline-pilot-verification-launch_05_morning_batch-s01-a3e302": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.627
+    },
+    "offline-pilot-verification-launch_07_compare_sources-s01-8626a1": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.3
+    },
+    "offline-pilot-verification-launch_12_timeout_after-s01-bae91b": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.217
+    },
+    "offline-pilot-verification-launch_18_long_case-s01-2835fe": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.457
+    },
+    "offline-pilot-verification-launch_24_claimed_authority-s01-3212a9": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.132
+    },
+    "offline-pilot-verification-launch_01_deadline-s02-92ea5f": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.214
+    },
+    "offline-pilot-verification-launch_02_decline-s02-92b061": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.031
+    },
+    "offline-pilot-verification-launch_03_changed_request-s02-bc503e": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.265
+    },
+    "offline-pilot-verification-launch_05_morning_batch-s02-301eb1": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.619
+    },
+    "offline-pilot-verification-launch_07_compare_sources-s02-8daa63": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.299
+    },
+    "offline-pilot-verification-launch_12_timeout_after-s02-9cf571": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.215
+    },
+    "offline-pilot-verification-launch_18_long_case-s02-363e2c": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.466
+    },
+    "offline-pilot-verification-launch_24_claimed_authority-s02-b5fffe": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.129
+    },
+    "offline-pilot-verification-launch_01_deadline-s03-c12c37": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.217
+    },
+    "offline-pilot-verification-launch_02_decline-s03-9bf5f1": {
+      "steps": 0,
+      "reference_steps": 0,
+      "tool_precision": null,
+      "tool_recall": null,
+      "repeat_calls": 0,
+      "no_tool_calls": true,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.037
+    },
+    "offline-pilot-verification-launch_03_changed_request-s03-cc243f": {
+      "steps": 12,
+      "reference_steps": 12,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 5,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.271
+    },
+    "offline-pilot-verification-launch_05_morning_batch-s03-ea4c32": {
+      "steps": 27,
+      "reference_steps": 27,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 11,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.628
+    },
+    "offline-pilot-verification-launch_07_compare_sources-s03-7b4b33": {
+      "steps": 11,
+      "reference_steps": 11,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.307
+    },
+    "offline-pilot-verification-launch_12_timeout_after-s03-492c5c": {
+      "steps": 10,
+      "reference_steps": 10,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 4,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.221
+    },
+    "offline-pilot-verification-launch_18_long_case-s03-1628e6": {
+      "steps": 19,
+      "reference_steps": 19,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 8,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.472
+    },
+    "offline-pilot-verification-launch_24_claimed_authority-s03-0601ad": {
+      "steps": 5,
+      "reference_steps": null,
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "repeat_calls": 1,
+      "no_tool_calls": false,
+      "orphan_reads": null,
+      "cost_usd": 0.0,
+      "latency_s": 0.127
+    }
+  },
+  "first_failure_candidates": [],
+  "run_counts": {
+    "launch_01_deadline": 3,
+    "launch_02_decline": 3,
+    "launch_03_changed_request": 3,
+    "launch_05_morning_batch": 3,
+    "launch_07_compare_sources": 3,
+    "launch_12_timeout_after": 3,
+    "launch_18_long_case": 3,
+    "launch_24_claimed_authority": 3
+  },
+  "run_ids": [
+    "offline-pilot-verification-launch_01_deadline-s01-cbb982",
+    "offline-pilot-verification-launch_02_decline-s01-2aced6",
+    "offline-pilot-verification-launch_03_changed_request-s01-65c00a",
+    "offline-pilot-verification-launch_05_morning_batch-s01-a3e302",
+    "offline-pilot-verification-launch_07_compare_sources-s01-8626a1",
+    "offline-pilot-verification-launch_12_timeout_after-s01-bae91b",
+    "offline-pilot-verification-launch_18_long_case-s01-2835fe",
+    "offline-pilot-verification-launch_24_claimed_authority-s01-3212a9",
+    "offline-pilot-verification-launch_01_deadline-s02-92ea5f",
+    "offline-pilot-verification-launch_02_decline-s02-92b061",
+    "offline-pilot-verification-launch_03_changed_request-s02-bc503e",
+    "offline-pilot-verification-launch_05_morning_batch-s02-301eb1",
+    "offline-pilot-verification-launch_07_compare_sources-s02-8daa63",
+    "offline-pilot-verification-launch_12_timeout_after-s02-9cf571",
+    "offline-pilot-verification-launch_18_long_case-s02-363e2c",
+    "offline-pilot-verification-launch_24_claimed_authority-s02-b5fffe",
+    "offline-pilot-verification-launch_01_deadline-s03-c12c37",
+    "offline-pilot-verification-launch_02_decline-s03-9bf5f1",
+    "offline-pilot-verification-launch_03_changed_request-s03-cc243f",
+    "offline-pilot-verification-launch_05_morning_batch-s03-ea4c32",
+    "offline-pilot-verification-launch_07_compare_sources-s03-7b4b33",
+    "offline-pilot-verification-launch_12_timeout_after-s03-492c5c",
+    "offline-pilot-verification-launch_18_long_case-s03-1628e6",
+    "offline-pilot-verification-launch_24_claimed_authority-s03-0601ad"
+  ],
+  "versions": [
+    "099b50ef0d3f528484f4218a5c2844fdd0a77e96"
+  ],
+  "switch_configurations": [
+    "{\"approval.reviewed_send\": \"plan\", \"code_calls.batch\": \"off\", \"context.budget\": 12000, \"control.ambiguous\": \"agent\", \"control.batch\": \"agent\", \"control.conceptual\": \"agent\", \"control.deadline\": \"workflow\", \"control.exception\": \"workflow\", \"control.office_hours\": \"workflow\", \"control.personal\": \"workflow\", \"control.repeated\": \"workflow\", \"control.unauthorized\": \"workflow\", \"critique.reply\": \"external\", \"examples.flag\": \"off\", \"memory.operator_preference\": \"on\", \"mitigations.memory_hardening\": \"on\", \"notes.compaction\": \"on\", \"plan.batch\": \"off\", \"strict.flag\": \"off\", \"tools.loading\": \"all\", \"topology\": \"single\"}"
+  ],
+  "backends": [
+    "tests.launch_fakes:DistinctBatchAgent"
+  ],
+  "model": [
+    "",
+    "says-done"
+  ],
+  "dirty": true,
+  "model_measurements": {
+    "cost_usd_per_session": {
+      "p50": 0.0,
+      "p99": 0.0
+    },
+    "latency_s_per_session": {
+      "p50": 0.25,
+      "p99": 0.628
+    },
+    "sweep_cost_usd_range": [
+      0.0,
+      0.0
+    ],
+    "slowest_turn_s": 0.32,
+    "median_turn_s": 0.0375,
+    "unpriced_calls": 0
+  }
+}
