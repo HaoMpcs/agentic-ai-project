@@ -8,3 +8,5 @@ __pycache__/
 # Local comparison checkouts are not project artifacts.
 /agentic-ai-project/
 /m1-check/
+# The final video is distributed as a GitHub Release asset.
+/32_Scenarios.mov

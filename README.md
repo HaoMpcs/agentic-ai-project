@@ -47,7 +47,11 @@ make check
 
 ## Scenario video chapter list
 
-The team recording and timestamps are pending. The check column uses the real final sweeps for chapters 1–27, and the separate defensive or process tests for the other chapters.
+The final 32-scenario recording is hosted with the
+[GitHub Final Submission release](https://github.com/HaoMpcs/agentic-ai-project/releases/tag/final).
+[Download the scenario video](https://github.com/HaoMpcs/agentic-ai-project/releases/download/final/32-Scenarios.mov).
+The check column uses the real final sweeps for chapters 1–27, and the separate
+defensive or process tests for the other chapters.
 
 | Chapter | Scenario | Type | Task or test | Current evidence | Video time |
 | ---: | --- | --- | --- | --- | --- |
